@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dealer Sell-in Advisor</title>
+<style>
+:root{--ink:#141b24;--soft:#4a5563;--faint:#8b96a3;--line:#e4e8ec;--paper:#fff;--canvas:#f6f7f9;--teal:#0e7c86;--teal-soft:#e3f4f5;--green:#137a4b;--green-soft:#e7f4ec;--amber:#b06f10;--amber-soft:#fbf1de;--red:#c0392f;--red-soft:#fbe9e7}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--canvas);color:var(--ink);font-size:14px;line-height:1.5}
+.top{background:var(--teal);color:#fff;padding:18px max(4vw,16px)}
+.top a{color:#d6f1f3;text-decoration:none;font-size:12px}
+.top h1{font-size:24px;font-weight:680;letter-spacing:-.02em;margin-top:4px}
+.top p{font-size:13px;opacity:.9;margin-top:4px;max-width:900px}
+.tag{display:inline-block;background:#fff;color:var(--teal);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;margin-left:8px;vertical-align:3px;text-transform:uppercase;letter-spacing:.03em}
+.tabs{display:flex;gap:6px;padding:12px max(4vw,16px) 0;flex-wrap:wrap}
+.tabs button{font:600 13px inherit;font-family:inherit;padding:8px 14px;border:1px solid var(--line);background:var(--paper);border-radius:8px 8px 0 0;cursor:pointer;color:var(--soft)}
+.tabs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+main{padding:16px max(4vw,16px) 40px}
+.grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{font-size:15px;font-weight:650;margin-bottom:8px}
+.card h3{font-size:13px;font-weight:650;margin:12px 0 6px;color:var(--soft)}
+.f{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0;font-size:13px}
+.f input,.f select{width:120px;font:13px inherit;font-family:inherit;padding:5px 7px;border:1px solid var(--line);border-radius:6px;text-align:right;background:#fff}
+.f select{width:170px;text-align:left}
+.rec{border-radius:10px;padding:14px;margin-bottom:12px;border:1px solid}
+.rec b{font-size:20px;display:block}
+.rec.ok{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.rec.mid{background:var(--amber-soft);border-color:var(--amber);color:var(--amber)}
+.rec.no{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.rec span{color:var(--ink);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px}
+.kpi small{color:var(--faint);font-size:11px;display:block}
+.kpi b{font-size:18px}
+.kpi i{font-style:normal;font-size:11px;color:var(--soft)}
+.chart{position:relative;height:230px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--faint);font-weight:600;font-size:11px}
+tr.sel td{background:var(--teal-soft)}
+tbody tr{cursor:pointer}
+.pill{display:inline-block;padding:1px 7px;border-radius:9px;font-size:11px;font-weight:600}
+.p-g{background:var(--green-soft);color:var(--green)}.p-a{background:var(--amber-soft);color:var(--amber)}.p-r{background:var(--red-soft);color:var(--red)}
+.wf div{display:grid;grid-template-columns:150px 1fr 70px;gap:8px;align-items:center;font-size:12.5px;margin:3px 0}
+.wf i{display:block;height:12px;border-radius:2px}
+.wf span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:12px;color:var(--faint);margin-top:8px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--soft);margin-top:4px}
+.legend i{display:inline-block;width:14px;height:3px;margin-right:4px;vertical-align:3px}
+.hide{display:none}
+.how{background:#fff;border:1px solid #bfe3e6;border-left:4px solid #0e7c86;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:13px}
+.how summary{cursor:pointer;font-weight:650;color:#0e7c86}
+.how .hw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:8px}
+.how h4{font-size:12px;color:#4a5563;margin-bottom:4px}.how ol,.how ul{padding-left:18px}.how li{margin:3px 0;color:#141b24}
+.how .say{margin-top:8px;padding:8px 10px;background:#e3f4f5;border-radius:6px;font-size:12.5px}
+</style></head><body>
+<div class="top"><a href="index.html">← All reports</a>
+<h1>Dealer Sell-in Advisor <span class="tag">Concept · synthetic data</span></h1>
+<p>Before we ship to a dealer: who sells this model, how much stock they hold, what their season says they will sell, whether the deal pays after DSI, rebate, support and credit cost, and whether it fits their credit. Also challenges the salesman forecast and prices sell-out support requests.</p></div>
+<div class="tabs"><button data-t="adv" class="on">Sell-in advisor</button><button data-t="vis">Who to sell to (model view)</button><button data-t="sup">Sell-out support request</button><button data-t="brand">Brand side: our order &amp; rebate offers</button></div>
+<main>
+<section id="t-adv">
+<details class="how" open><summary>How it works and why it matters</summary><div class="hw"><div><h4>How it works</h4><ol><li><b>Forecast:</b> last year's same weeks × this year's trend (last 8 weeks vs the same 8 weeks last year).</li><li><b>Ideal cover band by season:</b> if the next 8 weeks are well above the yearly average it is a pre-season build (8–10 weeks), well below is off-season (2–4), otherwise normal (4–6).</li><li><b>Can absorb</b> = top of the band × weekly forecast − stock they already hold.</li><li><b>Margin per unit</b> = invoice price − landed cost + brand incentive − DSI − dealer rebate − expected promo support − credit cost (price × cost of money × credit days ÷ 365).</li><li><b>Credit headroom</b> = credit limit − outstanding. Overdue invoices put the deal on hold.</li><li><b>Recommendation</b> = the smallest of: what was proposed, what they can absorb, what credit allows. Negative margin = reject and renegotiate.</li></ol></div><div><h4>Why it matters</h4><ul><li>Ships what the dealer can sell, not what they can be pushed to take.</li><li>Stops stuffing that comes back next month as support claims and price erosion.</li><li>Shows the true margin of every deal before the invoice, with back margin on both sides.</li><li>Protects cash: no shipment beyond the credit limit or to a dealer with overdue invoices.</li><li>Challenges the salesman's forecast with the dealer's own seasonal history.</li></ul></div></div><div class="say"><b>Say it like this:</b> “Before every shipment we check three things: can the dealer sell it given their season, does it pay after DSI, rebate, support and credit cost, and is it inside their credit. The tool says approve, reduce to X or reject, with the reason.”</div></details>
+ <div class="grid">
+  <div class="card">
+   <h2>The deal</h2>
+   <div class="f">Dealer<select id="dealer"></select></div>
+   <div class="f">Model<select id="model"></select></div>
+   <div class="f">Proposed shipment (units)<input id="qty" type="number"></div>
+   <div class="f">Salesman forecast, next 8 wks<input id="sf" type="number"></div>
+   <h3>Contract terms (per unit unless %)</h3>
+   <div class="f">Invoice price to dealer<input id="price" type="number"></div>
+   <div class="f">Our landed cost<input id="cost" type="number"></div>
+   <div class="f">Brand incentive to us<input id="brand" type="number"></div>
+   <div class="f">DSI per unit sold out<input id="dsi" type="number"></div>
+   <div class="f">Dealer rebate %<input id="reb" type="number" step="0.5"></div>
+   <div class="f">Expected promo support<input id="sup" type="number"></div>
+   <h3>Credit</h3>
+   <div class="f">Credit days<input id="days" type="number"></div>
+   <div class="f">Our cost of money % / yr<input id="rate" type="number" step="0.5"></div>
+   <div class="f">Credit limit (SAR)<input id="limit" type="number"></div>
+   <div class="f">Outstanding (SAR)<input id="out" type="number"></div>
+   <div class="f">Has overdue invoices<select id="od"><option value="0">No</option><option value="1">Yes</option></select></div>
+  </div>
+  <div>
+   <div id="rec"></div>
+   <div class="kpis" id="kpis"></div>
+   <div class="card"><h2 id="ch1t">Stock at the dealer after this shipment</h2><div class="chart" id="ch1"></div>
+    <div class="legend"><span><i style="background:var(--teal)"></i>Projected stock</span><span><i style="background:var(--green-soft);height:10px"></i>Ideal band for the season</span><span><i style="background:var(--faint)"></i>Forecast sell-out per week</span></div></div>
+   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:16px">
+    <div class="card"><h2>Seasonal trend: last year vs this year</h2><div class="chart" id="ch2"></div>
+     <div class="legend"><span><i style="background:var(--faint)"></i>Last year</span><span><i style="background:var(--teal)"></i>This year</span><span><i style="background:var(--amber)"></i>Baseline forecast</span></div></div>
+    <div class="card"><h2>Margin per unit</h2><div class="wf" id="wf"></div><div class="note" id="fc"></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="t-vis" class="hide">
+<details class="how" open><summary>How it works and why it matters</summary><div class="hw"><div><h4>How it works</h4><ol><li>Every dealer's sell-out for this model in the last 8 weeks, ranked, with change vs last year.</li><li>Weeks of cover backward (last 8 weeks of sell-out) and forward (next 8 weeks of forecast).</li><li>Status: running low, healthy or overstocked against the seasonal band; overdue dealers flagged.</li></ol></div><div><h4>Why it matters</h4><ul><li>Puts stock with the dealers who actually sell it, before the peak.</li><li>Avoids loading dealers who are already full.</li><li>Backward cover misleads before a season; forward cover shows the real need.</li></ul></div></div><div class="say"><b>Say it like this:</b> “For any model I can see in one table who sells it, how many weeks of stock each dealer holds, and how many more units each can take before the season.”</div></details>
+ <div class="card"><h2 id="vist">Who sells this model and who can absorb more</h2>
+  <div class="f" style="justify-content:flex-start;gap:12px">Model<select id="model2"></select></div>
+  <div class="scroll"><table><thead><tr><th>Dealer</th><th>Sell-out L8W</th><th>vs LY</th><th>Stock</th><th>WoS (−8W)</th><th>WoS (+8W fcst)</th><th>Ideal band</th><th>Can absorb</th><th>Status</th></tr></thead><tbody id="vtb"></tbody></table></div>
+  <p class="note">WoS (−8W) = stock ÷ average weekly sell-out of the last 8 weeks. WoS (+8W) = stock ÷ average weekly baseline forecast of the next 8 weeks (last year's same weeks × this year's trend). Can absorb = ideal band top × forecast − stock. Click a row to open it in the advisor.</p></div>
+</section>
+<section id="t-sup" class="hide">
+<details class="how" open><summary>How it works and why it matters</summary><div class="hw"><div><h4>How it works</h4><ol><li><b>Gap per unit</b> = dealer net price − requested promo price.</li><li><b>Units in promo</b> = forecast sell-out for the promo weeks × (1 + expected uplift). Uplift defaults to ~3% more units per 1% of price cut; in production it comes from past promo results.</li><li><b>Our cost</b> = gap × units × (1 − share the brand funds).</li><li><b>Extra margin</b> = extra units × our normal margin per unit.</li><li>Approve if extra margin covers our cost, or covers most of it when the dealer's stock is aged (above 12 weeks of cover).</li></ol></div><div><h4>Why it matters</h4><ul><li>Never pay for nothing: support has to buy volume.</li><li>Separates a real clearance need from a dealer fixing its own over-ordering.</li><li>Shows how much brand funding we need to ask for to make it work.</li></ul></div></div><div class="say"><b>Say it like this:</b> “We approve sell-out support only when the extra units it creates pay for our share of the gap, and we use the dealer's stock to see whether it is a real clearance need or their own mistake.”</div></details>
+ <div class="grid">
+  <div class="card"><h2>The request</h2>
+   <div class="f">Dealer<select id="sd"></select></div>
+   <div class="f">Model<select id="sm"></select></div>
+   <div class="f">Dealer net price<input id="snet" type="number"></div>
+   <div class="f">Requested promo price<input id="spro" type="number"></div>
+   <div class="f">Promo length (weeks)<input id="swk" type="number" value="4"></div>
+   <div class="f">Expected uplift %<input id="sup2" type="number"></div>
+   <div class="f">Brand funds this share %<input id="sbr" type="number" value="50"></div>
+   <div class="f">Our margin per unit (normal)<input id="smg" type="number" value="130"></div>
+   <p class="note">Default uplift comes from past promos: about 3% extra units for every 1% of price cut (in production, from the promo-depth history).</p>
+  </div>
+  <div><div id="srec"></div><div class="kpis" id="skpi"></div><div class="card"><h2>What the dealer's stock says</h2><div id="sctx"></div></div></div>
+ </div>
+</section>
+<section id="t-brand" class="hide">
+<details class="how" open><summary>How it works and why it matters</summary><div class="hw"><div><h4>How it works</h4><ol><li><b>Demand on us</b> = for every dealer: their forecast sell-out over lead time + review period, plus the top-up to the middle of their ideal band, minus the stock they already hold.</li><li><b>Order to the brand</b> = demand on us + our own safety stock − (our warehouse stock + in transit).</li><li><b>Rebate offer:</b> extra units = normal quarter × extra %. Gain = rebate % × cost × (whole quarter, or only the extra units). Holding cost = extra units × cost × holding % × weeks held ÷ 52.</li><li><b>Risk:</b> if our cover after the deal runs past the date the new model lands, the leftovers get discounted.</li><li><b>Decision:</b> take it if the gain beats the holding cost with no model-change risk; otherwise decline, or counter with the largest extra % that still pays.</li></ol></div><div><h4>Why it matters</h4><ul><li>We buy from the brand on real sell-out and dealer stock, not on salesman wishes or the brand's target.</li><li>Rebate targets push us to over-buy; this shows when the extra % is worth it.</li><li>Gives a counter-offer instead of a yes or no, which is how distributors actually negotiate.</li><li>The first question is always what the % applies to: the whole quarter or only the extra.</li></ul></div></div><div class="say"><b>Say it like this:</b> “Our order to the brand is built bottom-up from every dealer's forecast and stock. When the brand offers a bigger rebate for buying more, the tool compares the rebate with the cost of holding the extra stock and the model-change risk, and proposes a counter-offer.”</div></details>
+ <div class="card"><h2>Our purchase order to the brand, all models</h2>
+  <div class="f" style="justify-content:flex-start;gap:16px;flex-wrap:wrap"><span>Lead time (wks) <input id="blt" type="number" value="10" style="width:70px"></span><span>Review period (wks) <input id="brv" type="number" value="4" style="width:70px"></span><span>Our safety stock (wks) <input id="bss" type="number" value="2" style="width:70px"></span></div>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Dealers' fcst sell-out</th><th>Dealer top-up / (excess)</th><th>Demand on us</th><th>Our safety stock</th><th>Warehouse</th><th>In transit</th><th>Order</th><th>Our cover now (wks)</th></tr></thead><tbody id="btb"></tbody></table></div>
+  <p class="note">Demand on us covers lead time + review period. Click a row to test a rebate offer on that model.</p></div>
+ <div class="grid">
+  <div class="card"><h2>Brand's rebate offer</h2>
+   <div class="f">Model<select id="bm"></select></div>
+   <div class="f">Extra purchase asked (%)<input id="bex" type="number" value="30"></div>
+   <div class="f">Extra rebate (%)<input id="brb" type="number" value="2" step="0.5"></div>
+   <div class="f">Rebate applies to<select id="bsc"><option value="1">Whole quarter</option><option value="0">Only the extra units</option></select></div>
+   <div class="f">Holding cost (% / yr)<input id="bhc" type="number" value="12"></div>
+   <div class="f">Weeks until new model lands<input id="bnm" type="number" value="26"></div>
+  </div>
+  <div><div id="brec"></div><div class="kpis" id="bkpi"></div><div class="card"><h2>Gain vs cost</h2><div class="wf" id="bwf"></div><p class="note" id="bnote"></p></div></div>
+ </div>
+</section>
+</main>
+<script>
+{
+let s=20261130;const r=()=>(s=s*16807%2147483647)/2147483647;
+const DEAL=['Northstar Electronics','Oasis Home Center','Palm Retail Group','Desert Breeze Appliances','Crescent Mart','Harbor Electric','Summit Stores','Falcon Home'];
+const SIZE=[2.2,1.6,1.3,1.1,.9,.8,.6,.5];
+const MOD=[{m:'NW-AC18i',c:'AC Inverter 1.5T',b:9,p:2150,cost:1720,season:'ac'},{m:'NW-AC24i',c:'AC Inverter 2T',b:6,p:2690,cost:2160,season:'ac'},{m:'NW-AC18o',c:'AC On/Off 1.5T',b:5,p:1490,cost:1230,season:'ac'},{m:'NW-RF520',c:'Refrigerator 520L',b:4,p:2390,cost:1980,season:'ram'},{m:'NW-WM9F',c:'Washer 9kg',b:4,p:1590,cost:1290,season:'ram'},{m:'NW-TV55U',c:'TV 55" 4K',b:3,p:1890,cost:1590,season:'tv'}];
+const CW=48;
+const seas=(k,w)=>{w=((w-1)%52+52)%52+1;if(k==='ac')return .45+2.3*Math.exp(-((w-26)**2)/90);if(k==='ram')return .85+.9*Math.exp(-((w-9)**2)/6)+.25*Math.exp(-((w-27)**2)/40);return .8+1.1*Math.exp(-((w-47)**2)/3)+.6*Math.exp(-((w-9)**2)/5)};
+const D={};
+DEAL.forEach((d,i)=>{MOD.forEach((m,j)=>{const base=m.b*SIZE[i]*(.7+.6*r());const tr=.78+.45*r();const ly=[],ty=[];
+ for(let w=1;w<=52;w++){ly.push(Math.max(0,Math.round(base*seas(m.season,w)*(.8+.4*r()))));ty.push(w<=CW?Math.max(0,Math.round(base*tr*seas(m.season,w)*(.8+.4*r()))):null)}
+ const l8=ty.slice(CW-8,CW).reduce((a,b)=>a+b,0);const stock=Math.round(l8/8*(2+14*r()));
+ D[i+'|'+j]={ly,ty,stock,l8,ly8:ly.slice(CW-8,CW).reduce((a,b)=>a+b,0),od:r()<.15,limit:Math.round(SIZE[i]*260)*1000,out:Math.round(SIZE[i]*260*(.3+.6*r()))*1000,days:[60,75,90][Math.floor(r()*3)]}})});
+const $=id=>document.getElementById(id);const n=x=>Math.round(x).toLocaleString();
+const trendOf=x=>Math.min(1.5,Math.max(.6,x.ly8?x.l8/x.ly8:1));
+const fc=(x,k)=>{const t=trendOf(x),o=[];for(let h=1;h<=k;h++){const w=((CW+h-1)%52);o.push(x.ly[w]*t)}return o};
+const band=(x)=>{const f8=fc(x,8).reduce((a,b)=>a+b,0)/8,avg=x.ly.reduce((a,b)=>a+b,0)/52*trendOf(x),idx=avg?f8/avg:1;return idx>1.25?{lo:8,hi:10,l:'pre-season build'}:idx<.8?{lo:2,hi:4,l:'off-season / run-down'}:{lo:4,hi:6,l:'normal weeks'}};
+const absorb=x=>{const f8=fc(x,8).reduce((a,b)=>a+b,0)/8;return Math.max(0,Math.round(band(x).hi*f8-x.stock))};
+const opts=(el,arr)=>el.innerHTML=arr.map((t,i)=>`<option value="${i}">${t}</option>`).join('');
+opts($('dealer'),DEAL);opts($('model'),MOD.map(m=>m.m+' · '+m.c));opts($('model2'),MOD.map(m=>m.m+' · '+m.c));opts($('sd'),DEAL);opts($('sm'),MOD.map(m=>m.m+' · '+m.c));
+function pick(){let best=null;DEAL.forEach((d,i)=>MOD.forEach((m,j)=>{const x=D[i+'|'+j];const a=absorb(x);if(!x.od&&a>15&&(!best||x.l8>best.l8))best={i,j,l8:x.l8}}));if(best){$('dealer').value=best.i;$('model').value=best.j;$('model2').value=best.j}}
+function load(){const x=D[$('dealer').value+'|'+$('model').value],m=MOD[$('model').value];const f8=fc(x,8).reduce((a,b)=>a+b,0);
+ $('qty').value=Math.max(10,Math.round(absorb(x)*1.4/10)*10||60);$('sf').value=Math.round(f8*(1.1+.5*r())/5)*5;
+ $('price').value=m.p;$('cost').value=m.cost;$('brand').value=Math.round(m.p*.04);$('dsi').value=Math.round(m.p*.025);$('reb').value=2.5;$('sup').value=Math.round(m.p*.015);
+ $('days').value=x.days;$('rate').value=8;$('limit').value=x.limit;$('out').value=x.out;$('od').value=x.od?1:0;calc()}
+function line(el,series,opt){const W=el.clientWidth,H=el.clientHeight,m={l:38,r:opt.r2?34:10,t:10,b:22};const all=series.filter(s=>!s.y2).flatMap(s=>s.v.filter(v=>v!=null)).concat(opt.extra||[]);const mx=Math.max(1,...all)*1.1;const mx2=opt.r2?Math.max(1,...series.filter(s=>s.y2).flatMap(s=>s.v))*1.15:1;const N=opt.n;
+ const X=i=>m.l+(W-m.l-m.r)*i/(N-1),Y=v=>m.t+(H-m.t-m.b)*(1-v/mx),Y2=v=>m.t+(H-m.t-m.b)*(1-v/mx2);
+ let g='';for(let k=0;k<=4;k++){const v=mx*k/4;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eef1f4"/><text x="${m.l-5}" y="${Y(v)+4}" font-size="10" text-anchor="end" fill="#8b96a3">${n(v)}</text>`}
+ if(opt.band)g+=`<path d="${opt.band.map((b,i)=>(i?'L':'M')+X(i)+','+Y(Math.min(b[1],mx))).join('')}${opt.band.slice().reverse().map((b,i)=>'L'+X(N-1-i)+','+Y(b[0])).join('')}Z" fill="#e7f4ec"/>`;
+ series.forEach(s=>{let d='',st=0;s.v.forEach((v,i)=>{if(v==null){st=0;return}d+=(st?'L':'M')+X(i)+','+(s.y2?Y2(v):Y(v));st=1});g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${s.w||2}" ${s.dash?'stroke-dasharray="5 4"':''}/>`});
+ (opt.lab||[]).forEach((t,i)=>{if(t)g+=`<text x="${X(i)}" y="${H-6}" font-size="10" text-anchor="middle" fill="#8b96a3">${t}</text>`});
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`}
+function calc(){const di=$('dealer').value,mi=$('model').value,x=D[di+'|'+mi],m=MOD[mi];const v=k=>+$(k).value||0;
+ const q=v('qty'),price=v('price'),f12=fc(x,12),f8=f12.slice(0,8).reduce((a,b)=>a+b,0),avg8=f8/8,b=band(x);
+ const credit=price*v('rate')/100*v('days')/365,rebate=price*v('reb')/100;
+ const unit=price-v('cost')+v('brand')-v('dsi')-rebate-v('sup')-credit;
+ const qMax=Math.max(0,Math.round(b.hi*avg8-x.stock)),head=Math.max(0,v('limit')-v('out')),qCred=Math.floor(head/price);
+ let st=x.stock+q;const proj=[st];for(let t=0;t<12;t++){st=Math.max(0,st-f12[t]);proj.push(st)}
+ const wosAfter=avg8?(x.stock+q)/avg8:0;let cls,head1,why=[];
+ if(v('od')){cls='no';head1='Hold';why.push('dealer has overdue invoices: collect before shipping')}
+ else if(unit<=0){cls='no';head1='Reject, renegotiate terms';why.push('we lose '+n(-unit)+' per unit after all back margin and credit cost')}
+ else{const rq=Math.min(q,qMax,qCred);if(rq>=q){cls='ok';head1='Approve '+n(q)+' units';why.push('stock lands at '+wosAfter.toFixed(1)+' weeks, inside the '+b.lo+'–'+b.hi+' week band ('+b.l+')','within credit limit')}
+  else if(rq>0){cls='mid';head1='Reduce to '+n(rq)+' units';if(qMax<q)why.push('more than '+n(qMax)+' units pushes them above '+b.hi+' weeks of cover ('+b.l+')');if(qCred<q)why.push('credit headroom covers only '+n(qCred)+' units')}
+  else{cls='no';head1='Reject for now';why.push(qMax<=0?'they already hold '+(x.stock/avg8).toFixed(1)+' weeks, above the '+b.hi+'-week band':'no credit headroom')}}
+ $('rec').innerHTML=`<div class="rec ${cls}"><b>${head1}</b><span>${why.join('; ')}.</span></div>`;
+ const dev=f8?(v('sf')-f8)/f8:0;
+ $('kpis').innerHTML=[['Dealer stock now',n(x.stock),'units'],['WoS now (+8W fcst)',(avg8?x.stock/avg8:0).toFixed(1),'weeks'],['WoS after shipment',wosAfter.toFixed(1),'band '+b.lo+'–'+b.hi+' wks'],['Margin per unit',n(unit),'SAR, after back margin'],['Deal margin',n(unit*Math.min(q,qMax||q)),'SAR on approvable units'],['Credit headroom',n(head),'SAR']].map(k=>`<div class="kpi"><small>${k[0]}</small><b>${k[1]}</b> <i>${k[2]}</i></div>`).join('');
+ $('ch1t').textContent=`Stock at ${DEAL[di]} after this shipment (next 12 weeks)`;
+ line($('ch1'),[{v:proj,c:'#0e7c86',w:2.5},{v:[null].concat(f12),c:'#8b96a3',w:1.5,dash:1}],{n:13,band:[0].concat(f12).map((_,i)=>{const a=(f12.slice(i,i+8).concat(f12).slice(0,8).reduce((p,c)=>p+c,0)/8);return[b.lo*a,b.hi*a]}),lab:Array.from({length:13},(_,i)=>i%2?'':'w'+(i?((CW+i-1)%52+1):'now'))});
+ line($('ch2'),[{v:x.ly,c:'#8b96a3',w:1.5},{v:x.ty,c:'#0e7c86',w:2},{v:Array(52).fill(null).map((_,i)=>i>=CW&&i<CW+4?x.ly[i]*trendOf(x):null),c:'#b06f10',w:2,dash:1}],{n:52,lab:Array.from({length:52},(_,i)=>[0,12,25,38,51].includes(i)?'w'+(i+1):'')});
+ const parts=[['Invoice price',price,'#0e7c86'],['− Landed cost',-v('cost'),'#c0392f'],['+ Brand incentive',v('brand'),'#137a4b'],['− DSI',-v('dsi'),'#c0392f'],['− Dealer rebate',-rebate,'#c0392f'],['− Promo support',-v('sup'),'#c0392f'],['− Credit cost',-credit,'#c0392f']];const mxp=Math.max(price,1);
+ $('wf').innerHTML=parts.map(p=>`<div><span>${p[0]}</span><i style="width:${Math.abs(p[1])/mxp*100}%;background:${p[2]}"></i><span>${n(p[1])}</span></div>`).join('')+`<div style="font-weight:700"><span>= We keep</span><i style="width:${Math.max(0,unit)/mxp*100}%;background:${unit>0?'#137a4b':'#c0392f'}"></i><span>${n(unit)}</span></div>`;
+ $('fc').innerHTML=`<b>Forecast challenge:</b> salesman says ${n(v('sf'))} units in 8 weeks; the seasonal baseline says ${n(f8)} (${dev>=0?'+':''}${Math.round(dev*100)}%). `+(Math.abs(dev)>.2?`<span class="pill p-r">Ask for the reason</span> new listing, promo or a project order?`:`<span class="pill p-g">Realistic</span>`)}
+function vis(){const mi=+$('model2').value;$('vist').textContent='Who sells '+MOD[mi].m+' and who can absorb more';
+ const rows=DEAL.map((d,i)=>{const x=D[i+'|'+mi],f8=fc(x,8).reduce((a,b)=>a+b,0)/8,b=band(x),wf=f8?x.stock/f8:0;return{i,d,x,l8:x.l8,yoy:x.ly8?x.l8/x.ly8-1:0,wb:x.l8?x.stock/(x.l8/8):0,wf,b,ab:absorb(x)}}).sort((a,b)=>b.l8-a.l8);
+ $('vtb').innerHTML=rows.map(o=>{const s=o.x.od?['p-r','Overdue']:o.wf>o.b.hi?['p-a','Overstocked']:o.wf<o.b.lo?['p-r','Running low']:['p-g','Healthy'];return `<tr data-d="${o.i}"><td>${o.d}</td><td>${n(o.l8)}</td><td>${o.yoy>=0?'+':''}${Math.round(o.yoy*100)}%</td><td>${n(o.x.stock)}</td><td>${o.wb.toFixed(1)}</td><td>${o.wf.toFixed(1)}</td><td>${o.b.lo}–${o.b.hi}</td><td>${n(o.ab)}</td><td><span class="pill ${s[0]}">${s[1]}</span></td></tr>`}).join('')}
+function supc(){const v=k=>+$(k).value||0,x=D[$('sd').value+'|'+$('sm').value];const gap=Math.max(0,v('snet')-v('spro')),f=fc(x,12).slice(0,v('swk')).reduce((a,b)=>a+b,0),up=f*v('sup2')/100,units=f+up;
+ const cost=gap*units*(1-v('sbr')/100),extra=up*v('smg'),wosB=x.stock/(fc(x,8).reduce((a,b)=>a+b,0)/8||1),age=wosB>12;
+ const ok=extra>=cost||(age&&extra>=cost*.6);
+ $('srec').innerHTML=`<div class="rec ${ok?'ok':'no'}"><b>${ok?'Approve':'Decline or reduce depth'}</b><span>${ok?(extra>=cost?'extra margin from extra units covers our share of the support':'support costs a little more than the extra margin, but it clears aged stock and avoids a deeper markdown later'):'our share of the support costs more than the extra units earn; ask for a smaller gap or more brand funding'}.</span></div>`;
+ $('skpi').innerHTML=[['Gap per unit',n(gap),'SAR'],['Units in promo',n(units),'incl. '+n(up)+' extra'],['Our support cost',n(cost),'SAR'],['Extra margin',n(extra),'SAR']].map(k=>`<div class="kpi"><small>${k[0]}</small><b>${k[1]}</b> <i>${k[2]}</i></div>`).join('');
+ $('sctx').innerHTML=`<p>${DEAL[$('sd').value]} holds <b>${n(x.stock)}</b> units of ${MOD[$('sm').value].m}: <b>${wosB.toFixed(1)} weeks</b> of forecast cover. ${wosB>12?'That is heavy: a promo here clears stock that would otherwise age.':wosB<4?'That is thin: they do not need support to move stock; question the request.':'That is normal: support should buy volume, not clear a mistake.'}</p><p class="note">Ask before approving: did they over-order against our advice? Is the promo price inside the control price? Will other dealers demand the same?</p>`}
+function sload(){const m=MOD[$('sm').value];$('snet').value=Math.round(m.p*.94);$('spro').value=Math.round(m.p*.86);const depth=(+$('snet').value-+$('spro').value)/+$('snet').value;$('sup2').value=Math.round(depth*300);supc()}
+
+const WH={},TR={};MOD.forEach((m,j)=>{const wk=DEAL.reduce((a,d,i)=>a+fc(D[i+'|'+j],8).reduce((x,y)=>x+y,0)/8,0);WH[j]=Math.round(wk*(3+6*r()));TR[j]=Math.round(wk*(2+4*r()))});
+function bdem(j,H){let fsum=0,top=0;DEAL.forEach((d,i)=>{const x=D[i+'|'+j],f=fc(x,H).reduce((a,b)=>a+b,0),f8=fc(x,8).reduce((a,b)=>a+b,0)/8,b=band(x);fsum+=f;top+=((b.lo+b.hi)/2)*f8-x.stock});return{fsum,top,dem:Math.max(0,fsum+top)}}
+function brand(){const v=k=>+$(k).value||0,H=v('blt')+v('brv');
+ $('btb').innerHTML=MOD.map((m,j)=>{const d=bdem(j,H),wk=d.fsum/H,ss=wk*v('bss'),ord=Math.max(0,d.dem+ss-WH[j]-TR[j]);return `<tr data-j="${j}"><td>${m.m}</td><td>${n(d.fsum)}</td><td>${d.top>=0?n(d.top):'('+n(-d.top)+')'}</td><td>${n(d.dem)}</td><td>${n(ss)}</td><td>${n(WH[j])}</td><td>${n(TR[j])}</td><td><b>${n(ord)}</b></td><td>${(WH[j]/(wk||1)).toFixed(1)}</td></tr>`}).join('');
+ const j=+$('bm').value,m=MOD[j],H13=13,d=bdem(j,H13),wk=d.fsum/H13,base=Math.max(1,Math.round(wk*13)),ex=base*v('bex')/100,cost=m.cost;
+ const coverNow=(WH[j]+TR[j])/(wk||1),coverAfter=coverNow+ex/(wk||1);
+ const gainOf=e=>v('brb')/100*cost*(+$('bsc').value?base+base*e/100:base*e/100),holdOf=e=>{const u=base*e/100,ca=coverNow+u/(wk||1);return u*cost*v('bhc')/100*ca/52};
+ const gain=gainOf(v('bex')),hold=holdOf(v('bex')),net=gain-hold,risk=coverAfter>v('bnm');
+ let best=0;for(let e=5;e<=v('bex');e+=5){const ca=coverNow+base*e/100/(wk||1);if(gainOf(e)-holdOf(e)>0&&ca<=v('bnm'))best=e}
+ let cls,hd,why;if(!risk&&net>0){cls='ok';hd='Take it';why='the rebate beats the cost of holding '+n(ex)+' extra units, and they sell before the new model lands'}
+ else if(best>0){cls='mid';hd='Negotiate: counter at +'+best+'%';why=(risk?'at +'+v('bex')+'% our cover reaches '+coverAfter.toFixed(0)+' weeks, past the new model in '+v('bnm')+' weeks':'at +'+v('bex')+'% holding costs more than the rebate')+'; +'+best+'% still pays. Or ask to spread the target over two quarters'}
+ else{cls='no';hd='Decline or renegotiate';why=risk?'the extra stock would still be on hand when the new model lands':'holding the extra stock costs more than the rebate at any level'}
+ $('brec').innerHTML=`<div class="rec ${cls}"><b>${hd}</b><span>${why}.</span></div>`;
+ $('bkpi').innerHTML=[['Normal quarter',n(base),'units'],['Extra asked',n(ex),'units'],['Our cover now',coverNow.toFixed(1),'weeks'],['Cover after deal',coverAfter.toFixed(1),'weeks'],['Net gain',n(net),'SAR']].map(x=>`<div class="kpi"><small>${x[0]}</small><b>${x[1]}</b> <i>${x[2]}</i></div>`).join('');
+ const mx=Math.max(gain,hold,1);$('bwf').innerHTML=[['Rebate gained',gain,'#137a4b'],['Cost to hold extra stock',-hold,'#c0392f']].map(p=>`<div><span>${p[0]}</span><i style="width:${Math.abs(p[1])/mx*100}%;background:${p[2]}"></i><span>${n(p[1])}</span></div>`).join('')+`<div style="font-weight:700"><span>= Net</span><i style="width:${Math.abs(net)/mx*100}%;background:${net>0?'#137a4b':'#c0392f'}"></i><span>${n(net)}</span></div>`;
+ $('bnote').textContent=`Switch "Rebate applies to" to see how much the answer depends on it: whole quarter ${n(v('brb')/100*cost*(base+ex))} vs extra units only ${n(v('brb')/100*cost*ex)}.`}
+opts($('bm'),MOD.map(m=>m.m+' · '+m.c));['blt','brv','bss','bex','brb','bhc','bnm'].forEach(k=>$(k).addEventListener('input',brand));['bm','bsc'].forEach(k=>$(k).onchange=brand);
+$('btb').onclick=e=>{const tr=e.target.closest('tr');if(!tr)return;$('bm').value=tr.dataset.j;brand()};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['adv','vis','sup','brand'].forEach(t=>$('t-'+t).classList.toggle('hide',t!==b.dataset.t));if(b.dataset.t==='adv')calc();if(b.dataset.t==='vis')vis();if(b.dataset.t==='brand')brand()});
+$('dealer').onchange=load;$('model').onchange=()=>{$('model2').value=$('model').value;load()};$('model2').onchange=vis;
+document.querySelectorAll('#t-adv input,#t-adv select#od').forEach(e=>e.addEventListener('input',calc));
+$('vtb').onclick=e=>{const tr=e.target.closest('tr');if(!tr)return;$('dealer').value=tr.dataset.d;$('model').value=$('model2').value;load();document.querySelector('.tabs button[data-t=adv]').click()};
+['sd','sm'].forEach(k=>$(k).onchange=sload);['snet','spro','swk','sup2','sbr','smg'].forEach(k=>$(k).addEventListener('input',supc));
+new ResizeObserver(()=>{if(!$('t-adv').classList.contains('hide'))calc()}).observe($('ch1'));
+pick();load();sload();brand();
+}
+</script>
+<script src="auth.js"></script><script>if(typeof DemoAuth!=='undefined')DemoAuth.init({noLogin:true});</script>
+</body></html>

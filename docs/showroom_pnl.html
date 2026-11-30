@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Showroom P&L and Regional Mix</title>
+<style>
+:root{--ink:#141b24;--soft:#4a5563;--faint:#8b96a3;--line:#e4e8ec;--paper:#fff;--canvas:#f6f7f9;--teal:#0e7c86;--teal-soft:#e3f4f5;--green:#137a4b;--green-soft:#e7f4ec;--amber:#b06f10;--amber-soft:#fbf1de;--red:#c0392f;--red-soft:#fbe9e7}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--canvas);color:var(--ink);font-size:14px;line-height:1.5}
+.top{background:var(--teal);color:#fff;padding:18px max(4vw,16px)}
+.top a{color:#d6f1f3;text-decoration:none;font-size:12px}
+.top h1{font-size:24px;font-weight:680;letter-spacing:-.02em;margin-top:4px}
+.top p{font-size:13px;opacity:.9;margin-top:4px;max-width:900px}
+.tag{display:inline-block;background:#fff;color:var(--teal);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;margin-left:8px;vertical-align:3px;text-transform:uppercase;letter-spacing:.03em}
+.tabs{display:flex;gap:6px;padding:12px max(4vw,16px) 0;flex-wrap:wrap}
+.tabs button{font:600 13px inherit;font-family:inherit;padding:8px 14px;border:1px solid var(--line);background:var(--paper);border-radius:8px 8px 0 0;cursor:pointer;color:var(--soft)}
+.tabs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+main{padding:16px max(4vw,16px) 40px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.card h2{font-size:15px;font-weight:650;margin-bottom:8px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px}
+.kpi small{color:var(--faint);font-size:11px;display:block}.kpi b{font-size:18px}.kpi i{font-style:normal;font-size:11px;color:var(--soft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{color:var(--faint);font-weight:600;font-size:11px}
+tbody tr{cursor:pointer}tr.sel td{background:var(--teal-soft)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.pill{display:inline-block;padding:1px 7px;border-radius:9px;font-size:11px;font-weight:600}
+.p-g{background:var(--green-soft);color:var(--green)}.p-a{background:var(--amber-soft);color:var(--amber)}.p-r{background:var(--red-soft);color:var(--red)}
+.chart{position:relative;height:240px}.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--soft);margin-top:4px}.legend i{display:inline-block;width:12px;height:10px;margin-right:4px;vertical-align:-1px}
+.note{font-size:12px;color:var(--faint);margin-top:8px}
+.f{display:flex;align-items:center;gap:10px;font-size:13px;margin-bottom:10px;flex-wrap:wrap}
+.f input{width:110px;font:13px inherit;font-family:inherit;padding:5px 7px;border:1px solid var(--line);border-radius:6px;text-align:right}
+.hm td{color:#fff;text-align:center}.hm td:first-child{color:var(--ink);text-align:left}
+.hide{display:none}
+.how{background:#fff;border:1px solid #bfe3e6;border-left:4px solid #0e7c86;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:13px}
+.how summary{cursor:pointer;font-weight:650;color:#0e7c86}
+.how .hw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:8px}
+.how h4{font-size:12px;color:#4a5563;margin-bottom:4px}.how ol,.how ul{padding-left:18px}.how li{margin:3px 0;color:#141b24}
+.how .say{margin-top:8px;padding:8px 10px;background:#e3f4f5;border-radius:6px;font-size:12.5px}
+</style></head><body>
+<div class="top"><a href="index.html">← All reports</a>
+<h1>Showroom P&L and Regional Mix <span class="tag">Concept · synthetic data</span></h1>
+<p>Which brandshops earn their rent, what each needs to break even, which models sell in which region, and where the next container should be stored so stock sits near the demand.</p></div>
+<div class="tabs"><button data-t="pl" class="on">Showroom P&L</button><button data-t="mix">Regional mix & stock placement</button></div>
+<main>
+<section id="t-pl">
+<details class="how" open><summary>How it works and why it matters</summary><div class="hw"><div><h4>How it works</h4><ol><li><b>Sales and gross margin</b> per showroom per month; gross margin includes the brand's back margin on units sold.</li><li><b>Costs:</b> rent, staff and commission, promoters, utilities, marketing, fit-out depreciation.</li><li><b>Contribution</b> = gross margin − costs. <b>Breakeven sales</b> = monthly costs ÷ gross margin %.</li><li><b>Status:</b> red if below breakeven 3 months running; amber if positive but slipping vs a year ago; green if positive and growing.</li><li><b>Productivity:</b> sales per m², conversion (invoices ÷ footfall).</li></ol></div><div><h4>Why it matters</h4><ul><li>Shows which brandshops earn their rent and which need fixing or closing.</li><li>Breakeven turns a vague "it is slow" into a number the store manager can chase.</li><li>Shows the lever: rent, staffing, or margin mix.</li><li>A brandshop also has a brand job (visibility, launches); judge red stores on that too before closing.</li></ul></div></div><div class="say"><b>Say it like this:</b> “Every brandshop has a monthly P&L and a breakeven line, so we know which stores pay their rent, what each needs to sell, and which cost to attack first.”</div></details>
+ <div class="card"><h2>All showrooms, last 12 months</h2><div class="scroll"><table><thead><tr><th>Showroom</th><th>Region</th><th>Sales</th><th>Gross margin</th><th>Costs</th><th>Contribution</th><th>Breakeven sales / mo</th><th>Sales / m²</th><th>Conversion</th><th>Last 3 months</th></tr></thead><tbody id="tb"></tbody></table></div>
+ <p class="note">Gross margin includes the brand's back margin on units sold. Costs = rent, staff and commission, promoters, utilities, marketing, fit-out depreciation. Breakeven = monthly fixed costs ÷ gross margin %. Green: contribution positive and growing; amber: positive but falling; red: below breakeven for the last 3 months. Click a row.</p></div>
+ <div class="kpis" id="kp"></div>
+ <div class="two">
+  <div class="card"><h2 id="c1t">Monthly contribution</h2><div class="chart" id="c1"></div><div class="legend"><span><i style="background:var(--teal)"></i>Sales</span><span><i style="background:var(--red);height:2px;vertical-align:3px"></i>Breakeven sales</span></div></div>
+  <div class="card"><h2>Cost structure, monthly average</h2><div class="chart" id="c2"></div><p class="note" id="c2n"></p></div>
+ </div>
+</section>
+<section id="t-mix" class="hide">
+<details class="how" open><summary>How it works and why it matters</summary><div class="hw"><div><h4>How it works</h4><ol><li><b>Mix:</b> each region's share of units by model over the last 12 weeks.</li><li><b>Target regional stock</b> = 6 weeks of that region's forecast.</li><li><b>Gap</b> = target − current regional stock.</li><li><b>Container split:</b> the next container is allocated in proportion to each region's gap.</li></ol></div><div><h4>Why it matters</h4><ul><li>Stock lands in the warehouse nearest the demand.</li><li>Fewer transfers and trucks across the country.</li><li>Faster delivery to dealers, so they need less cover: same sales, less stock.</li></ul></div></div><div class="say"><b>Say it like this:</b> “We see what each region buys and split every incoming container by regional gap, so stock sits near demand instead of being trucked around later.”</div></details>
+ <div class="card"><h2>Share of units by model in each region (last 12 weeks)</h2><div class="scroll"><table class="hm"><thead id="hmh"></thead><tbody id="hmb"></tbody></table></div><p class="note">Darker = bigger share of that region's units. Read across a row to see what each region buys.</p></div>
+ <div class="card"><h2>Where to store the next container</h2>
+  <div class="f">Container size (units)<input id="cont" type="number" value="1200"></div>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Region</th><th>Fcst next 8 wks</th><th>Regional stock</th><th>Target stock (6 wks)</th><th>Gap</th><th>Allocate</th></tr></thead><tbody id="al"></tbody></table></div>
+  <p class="note">Target = 6 weeks of the region's forecast. The container is split by each region's gap, so stock lands in the warehouse nearest the demand instead of being trucked across the country later.</p></div>
+</section>
+</main>
+<script>
+{
+let s=777;const r=()=>(s=s*16807%2147483647)/2147483647;const $=id=>document.getElementById(id);const n=x=>Math.round(x).toLocaleString();const k=x=>(x/1e3).toFixed(0)+'k';
+const SR=[['Riyadh · North Ring','Riyadh',420],['Riyadh · Olaya','Riyadh',300],['Riyadh · East','Riyadh',260],['Jeddah · Tahlia','Jeddah',380],['Jeddah · South','Jeddah',220],['Dammam · Corniche','Eastern',340],['Khobar · Rakah','Eastern',200],['Abha · City Centre','South',180]];
+const MON=['Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'];const sea=[.9,.85,.95,1.25,1.05,1.2,1.35,1.3,1.1,1,.95,1.2];
+const rows=SR.map(([nm,reg,m2],i)=>{const q=.6+1*r(),fall=r()<.35?-.05:.02;const sales=sea.map((x,j)=>m2*1150*q*x*(1+fall*(j-6)/6)*(.9+.2*r()));const gm=.2+.08*r();
+ const rent=m2*70*(.8+.5*r()),staff=24000+m2*35,prom=6000,util=m2*12,mkt=4000+3000*r(),dep=m2*20;const fixed=rent+staff+prom+util+mkt+dep;
+ const contrib=sales.map(x=>x*gm-fixed);const foot=sales.map(x=>x/1800*(4+3*r()));const inv=sales.map(x=>x/1800);
+ return{nm,reg,m2,sales,gm,fixed,cost:{Rent:rent,'Staff & commission':staff,Promoters:prom,Utilities:util,Marketing:mkt,'Fit-out depreciation':dep},contrib,foot,inv}});
+let sel=0;
+function status(o){const l3=o.contrib.slice(-3),p3=o.contrib.slice(0,3),a=l3.reduce((x,y)=>x+y,0),b=p3.reduce((x,y)=>x+y,0);return l3.every(c=>c<0)?['p-r','#c0392f','Red: below breakeven']:a<b?['p-a','#b06f10','Amber: positive, slipping vs a year ago']:a<0?['p-a','#b06f10','Amber: mixed']:['p-g','#137a4b','Green: positive, growing vs a year ago']}
+function table(){$('tb').innerHTML=rows.map((o,i)=>{const S=o.sales.reduce((a,b)=>a+b,0),st=status(o);return `<tr data-i="${i}" class="${i===sel?'sel':''}"><td><span class="dot" style="background:${st[1]}"></span>${o.nm}</td><td>${o.reg}</td><td>${k(S)}</td><td>${(o.gm*100).toFixed(1)}%</td><td>${k(o.fixed*12)}</td><td style="color:${o.contrib.reduce((a,b)=>a+b,0)<0?'#c0392f':'#137a4b'}">${k(o.contrib.reduce((a,b)=>a+b,0))}</td><td>${k(o.fixed/o.gm)}</td><td>${n(S/o.m2)}</td><td>${(o.inv.reduce((a,b)=>a+b,0)/o.foot.reduce((a,b)=>a+b,0)*100).toFixed(0)}%</td><td><span class="pill ${st[0]}">${st[2]}</span></td></tr>`}).join('')}
+function detail(){const o=rows[sel],el=$('c1'),W=el.clientWidth,H=el.clientHeight,m={l:44,r:10,t:10,b:22},be=o.fixed/o.gm,mx=Math.max(be,...o.sales)*1.15,bw=(W-m.l-m.r)/12,Y=v=>m.t+(H-m.t-m.b)*(1-v/mx);
+ let g='';for(let q=0;q<=4;q++){const v=mx*q/4;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eef1f4"/><text x="${m.l-5}" y="${Y(v)+4}" font-size="10" text-anchor="end" fill="#8b96a3">${k(v)}</text>`}
+ o.sales.forEach((v,i)=>{const x=m.l+i*bw+3;g+=`<rect x="${x}" width="${bw-6}" y="${Y(v)}" height="${Y(0)-Y(v)}" rx="2" fill="${v>=be?'#0e7c86':'#e8a39c'}"/><text x="${x+(bw-6)/2}" y="${H-6}" font-size="10" text-anchor="middle" fill="#8b96a3">${W<520&&i%2?'':MON[i]}</text>`});
+ g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(be)}" y2="${Y(be)}" stroke="#c0392f" stroke-width="2" stroke-dasharray="6 4"/><text x="${W-m.r-4}" y="${Y(be)-5}" font-size="11" text-anchor="end" fill="#c0392f">breakeven ${k(be)}</text>`;
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;$('c1t').textContent='Monthly sales vs breakeven · '+o.nm;
+ const c=Object.entries(o.cost),tot=o.fixed,el2=$('c2');el2.innerHTML='<div style="padding-top:6px">'+c.map(([a,v])=>`<div style="display:grid;grid-template-columns:150px 1fr 60px;gap:8px;align-items:center;font-size:12.5px;margin:7px 0"><span>${a}</span><i style="display:block;height:14px;border-radius:2px;background:#0e7c86;width:${v/tot*100}%"></i><span style="text-align:right">${k(v)}</span></div>`).join('')+'</div>';
+ $('c2n').textContent=`Rent is ${Math.round(o.cost.Rent/tot*100)}% of costs. Every 1% of extra gross margin lowers breakeven by about ${k(o.fixed/o.gm-o.fixed/(o.gm+.01))} a month.`;
+ const S=o.sales.reduce((a,b)=>a+b,0);$('kp').innerHTML=[['Sales, 12 mo',k(S),'SAR'],['Contribution',k(o.contrib.reduce((a,b)=>a+b,0)),'SAR'],['Breakeven',k(be),'SAR / month'],['Sales per m²',n(S/o.m2),'SAR / yr'],['Avg ticket',n(1800),'SAR'],['Conversion',(o.inv.reduce((a,b)=>a+b,0)/o.foot.reduce((a,b)=>a+b,0)*100).toFixed(0)+'%','invoices ÷ footfall']].map(x=>`<div class="kpi"><small>${x[0]}</small><b>${x[1]}</b> <i>${x[2]}</i></div>`).join('')}
+const REG=['Riyadh','Jeddah','Eastern','South'],MOD=['NW-AC18i','NW-AC24i','NW-AC18o','NW-RF520','NW-WM9F','NW-TV55U'];
+const pref={Riyadh:[1,1.1,.7,1,1,1.1],Jeddah:[1.2,.8,1.1,.9,1,1],Eastern:[1,1.4,.8,.9,.9,.9],South:[.8,.6,1.5,1,1.1,.8]},size={Riyadh:1.6,Jeddah:1.2,Eastern:1,South:.5},base=[120,80,70,50,50,40];
+const U={};REG.forEach(g=>MOD.forEach((m,j)=>{const u=base[j]*size[g]*pref[g][j]*(.85+.3*r());U[g+m]={l12:u*12,f8:u*8*1.1,stock:u*(2+7*r())}}));
+function mix(){$('hmh').innerHTML='<tr><th>Region</th>'+MOD.map(m=>`<th>${m}</th>`).join('')+'</tr>';
+ $('hmb').innerHTML=REG.map(g=>{const t=MOD.reduce((a,m)=>a+U[g+m].l12,0);return `<tr><td>${g}</td>`+MOD.map(m=>{const p=U[g+m].l12/t;return `<td style="background:rgba(14,124,134,${Math.min(1,.15+p*3)})">${Math.round(p*100)}%</td>`}).join('')+'</tr>'}).join('');
+ const C=+$('cont').value||0,gaps=[];REG.forEach(g=>MOD.forEach(m=>{const u=U[g+m],tgt=u.f8/8*6;gaps.push({g,m,f8:u.f8,st:u.stock,tgt,gap:Math.max(0,tgt-u.stock)})}));const tg=gaps.reduce((a,b)=>a+b.gap,0);
+ $('al').innerHTML=gaps.filter(x=>x.gap>0).sort((a,b)=>b.gap-a.gap).map(x=>`<tr><td>${x.m}</td><td>${x.g}</td><td>${n(x.f8)}</td><td>${n(x.st)}</td><td>${n(x.tgt)}</td><td>${n(x.gap)}</td><td><b>${n(tg?Math.min(x.gap,C*x.gap/tg):0)}</b></td></tr>`).join('')}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['pl','mix'].forEach(t=>$('t-'+t).classList.toggle('hide',t!==b.dataset.t));if(b.dataset.t==='pl')detail();else mix()});
+$('tb').onclick=e=>{const tr=e.target.closest('tr');if(!tr)return;sel=+tr.dataset.i;table();detail()};$('cont').addEventListener('input',mix);
+new ResizeObserver(()=>{if(!$('t-pl').classList.contains('hide'))detail()}).observe($('c1'));
+table();detail();mix();
+}
+</script>
+<script src="auth.js"></script><script>if(typeof DemoAuth!=='undefined')DemoAuth.init({noLogin:true});</script>
+</body></html>
