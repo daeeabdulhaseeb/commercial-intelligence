@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dealer Sell-in Advisor</title>
+<title>Sell-thru &amp; Sell-in Advisor</title>
 <style>
 :root{--ink:#141b24;--soft:#4a5563;--faint:#8b96a3;--line:#e4e8ec;--paper:#fff;--canvas:#f6f7f9;--teal:#0e7c86;--teal-soft:#e3f4f5;--green:#137a4b;--green-soft:#e7f4ec;--amber:#b06f10;--amber-soft:#fbf1de;--red:#c0392f;--red-soft:#fbe9e7}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -58,9 +58,9 @@ tbody tr{cursor:pointer}
 .how .say{margin-top:8px;padding:8px 10px;background:#e3f4f5;border-radius:6px;font-size:12.5px}
 </style></head><body>
 <div class="top"><a href="index.html">← All reports</a>
-<h1>Dealer Sell-in Advisor <span class="tag">Concept · synthetic data</span></h1>
-<p>Before we ship to a dealer: who sells this model, how much stock they hold, what their season says they will sell, whether the deal pays after DSI, rebate, support and credit cost, and whether it fits their credit. Also challenges the salesman forecast and prices sell-out support requests.</p></div>
-<div class="tabs"><button data-t="adv" class="on">Sell-in advisor</button><button data-t="vis">Who to sell to (model view)</button><button data-t="sup">Sell-out support request</button><button data-t="brand">Brand side: our order &amp; rebate offers</button></div>
+<h1>Sell-thru &amp; Sell-in Advisor <span class="tag">Concept · synthetic data</span></h1>
+<p><b>Sell-thru</b> (us → dealer), first three tabs: before we ship to a dealer: who sells this model, how much stock they hold, what their season says they will sell, whether the deal pays after DSI, rebate, support and credit cost, and whether it fits their credit. Also challenges the salesman forecast and prices sell-out support requests. <b>Sell-in</b> (brand → us), last tab: our order to the brand and whether to take its rebate offers.</p></div>
+<div class="tabs"><button data-t="adv" class="on">Sell-thru: ship to a dealer?</button><button data-t="vis">Sell-thru: who to ship to</button><button data-t="sup">Sell-out support request</button><button data-t="brand">Sell-in: our order to the brand &amp; rebate offers</button></div>
 <main>
 <section id="t-adv">
 <details class="how" open><summary>How it works and why it matters</summary><div class="hw"><div><h4>How it works</h4><ol><li><b>Forecast:</b> last year's same weeks × this year's trend (last 8 weeks vs the same 8 weeks last year).</li><li><b>Ideal cover band by season:</b> if the next 8 weeks are well above the yearly average it is a pre-season build (8–10 weeks), well below is off-season (2–4), otherwise normal (4–6).</li><li><b>Can absorb</b> = top of the band × weekly forecast − stock they already hold.</li><li><b>Margin per unit</b> = invoice price − landed cost + brand incentive − DSI − dealer rebate − expected promo support − credit cost (price × cost of money × credit days ÷ 365).</li><li><b>Credit headroom</b> = credit limit − outstanding. Overdue invoices put the deal on hold.</li><li><b>Recommendation</b> = the smallest of: what was proposed, what they can absorb, what credit allows. Negative margin = reject and renegotiate.</li></ol></div><div><h4>Why it matters</h4><ul><li>Ships what the dealer can sell, not what they can be pushed to take.</li><li>Stops stuffing that comes back next month as support claims and price erosion.</li><li>Shows the true margin of every deal before the invoice, with back margin on both sides.</li><li>Protects cash: no shipment beyond the credit limit or to a dealer with overdue invoices.</li><li>Challenges the salesman's forecast with the dealer's own seasonal history.</li></ul></div></div><div class="say"><b>Say it like this:</b> “Before every shipment we check three things: can the dealer sell it given their season, does it pay after DSI, rebate, support and credit cost, and is it inside their credit. The tool says approve, reduce to X or reject, with the reason.”</div></details>
@@ -89,7 +89,7 @@ tbody tr{cursor:pointer}
    <div id="rec"></div>
    <div class="kpis" id="kpis"></div>
    <div class="card"><h2 id="ch1t">Stock at the dealer after this shipment</h2><div class="chart" id="ch1"></div>
-    <div class="legend"><span><i style="background:var(--teal)"></i>Projected stock</span><span><i style="background:var(--green-soft);height:10px"></i>Ideal band for the season</span><span><i style="background:var(--faint)"></i>Forecast sell-out per week</span></div></div>
+    <p class="note" style="margin:0 0 6px">Green band = healthy stock range in units = healthy weeks of stock × weekly forecast. Healthy weeks depend on the season: normal weeks 4–6, just before the season 8–10 (dealers load up), off-season 2–4 (run stock down). Line inside the band = good; above = overstocked; below = will run short.</p><div class="legend"><span><i style="background:var(--teal)"></i>Projected stock</span><span><i style="background:var(--green-soft);height:10px"></i>Healthy stock range for this time of year</span><span><i style="background:var(--faint)"></i>Forecast sell-out per week</span></div></div>
    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:16px">
     <div class="card"><h2>Seasonal trend: last year vs this year</h2><div class="chart" id="ch2"></div>
      <div class="legend"><span><i style="background:var(--faint)"></i>Last year</span><span><i style="background:var(--teal)"></i>This year</span><span><i style="background:var(--amber)"></i>Baseline forecast</span></div></div>
@@ -127,7 +127,7 @@ tbody tr{cursor:pointer}
  <div class="card"><h2>Our purchase order to the brand, all models</h2>
   <div class="f" style="justify-content:flex-start;gap:16px;flex-wrap:wrap"><span>Lead time (wks) <input id="blt" type="number" value="10" style="width:70px"></span><span>Review period (wks) <input id="brv" type="number" value="4" style="width:70px"></span><span>Our safety stock (wks) <input id="bss" type="number" value="2" style="width:70px"></span></div>
   <div class="scroll"><table><thead><tr><th>Model</th><th>Dealers' fcst sell-out</th><th>Dealer top-up / (excess)</th><th>Demand on us</th><th>Our safety stock</th><th>Warehouse</th><th>In transit</th><th>Order</th><th>Our cover now (wks)</th></tr></thead><tbody id="btb"></tbody></table></div>
-  <p class="note">Demand on us covers lead time + review period. Click a row to test a rebate offer on that model.</p></div>
+  <p class="note"><b>Lead time</b> = weeks from placing our order with the brand until the stock reaches our warehouse (factory, shipping, customs). <b>Review period</b> = how often we order (monthly = 4 weeks). Today's order must cover sales until the <i>next</i> order arrives, so it covers lead time + review period, plus a few safety weeks. Demand on us covers lead time + review period. Click a row to test a rebate offer on that model.</p></div>
  <div class="grid">
   <div class="card"><h2>Brand's rebate offer</h2>
    <div class="f">Model<select id="bm"></select></div>
