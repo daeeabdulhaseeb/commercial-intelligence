@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B2C Channel Dashboard</title>
+<style>
+:root{--ink:#141b24;--soft:#4a5563;--faint:#8b96a3;--line:#e4e8ec;--paper:#fff;--canvas:#f6f7f9;--teal:#0e7c86;--c24:#5aa9e6;--c25:#1d3c8f;--c26:#e8743b;--gr:#7b3fb0}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--canvas);color:var(--ink);font-size:13px;line-height:1.45}
+.top{background:var(--teal);color:#fff;padding:16px max(4vw,16px)}
+.top a{color:#d6f1f3;text-decoration:none;font-size:12px}
+.top h1{font-size:22px;font-weight:680;letter-spacing:-.02em;margin-top:4px}
+.top p{font-size:13px;opacity:.9;margin-top:4px;max-width:900px}
+.tag{display:inline-block;background:#fff;color:var(--teal);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;margin-left:8px;vertical-align:3px;text-transform:uppercase}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px max(4vw,16px) 0}
+.bar button.pg{font:600 13px inherit;font-family:inherit;padding:8px 14px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;color:var(--soft)}
+.bar button.pg.on{background:#111;color:#fff;border-color:#111}
+.sl{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.sl label{font-size:11px;color:var(--faint);display:flex;flex-direction:column;gap:2px}
+.sl select{font:13px inherit;font-family:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;min-width:120px}
+main{padding:12px max(4vw,16px) 40px}
+.row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 300px;gap:12px;margin-bottom:12px}
+@media(max-width:1000px){.row{grid-template-columns:minmax(0,1fr)}}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;margin-bottom:12px}
+.box{background:#fff;border:1px solid #d9dde2;border-radius:8px;overflow:hidden}
+.box h3{background:#111;color:#fff;font-size:12.5px;font-weight:700;text-align:center;padding:6px;font-style:italic}
+.box .in{padding:10px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:start}
+.cd{background:#fff;border:1px solid #d9dde2;border-radius:8px;overflow:hidden;text-align:center}
+.cd h4{background:#111;color:#fff;font-size:11px;padding:5px 4px;font-weight:700}
+.cd b{display:block;font-size:22px;padding:14px 4px}
+.cd.or b{color:#b35a1f;background:#fdf0e6}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{padding:5px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:700;font-size:11px}
+tr.tot td{font-weight:700;border-top:2px solid #111}
+.chart{position:relative;height:220px}.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--soft);margin-top:4px;justify-content:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.hb div{display:grid;grid-template-columns:150px 1fr 60px;gap:8px;align-items:center;margin:4px 0;font-size:12px}
+.hb i{display:block;height:12px;border-radius:2px}
+.hb span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hb3 div{display:grid;grid-template-columns:150px 1fr;gap:8px;align-items:center;margin:6px 0;font-size:12px}
+.hb3 .b{display:flex;flex-direction:column;gap:2px}.hb3 .b i{display:block;height:7px;border-radius:2px}
+.wos{font-weight:700}
+.note{font-size:11.5px;color:var(--faint);margin-top:6px}
+.hide{display:none}
+</style></head><body>
+<div class="top"><a href="index.html">← All reports</a>
+<h1>B2C Channel Dashboard <span class="tag">All-in-one channel analysis · synthetic data</span></h1>
+<p>One complete channel analysis in one place: sell-thru (us → dealer), sell-out (dealer → consumer) and dealer stock, by year, month, week, dealer, category and model, with weeks of stock looking back and forward. Today this view is spread across several Power BI files and Excel sheets. Dummy numbers.</p></div>
+<div class="bar">
+ <button class="pg on" data-p="m">Sell Out Monthly</button><button class="pg" data-p="w">Sell Out Weekly</button><button class="pg" data-p="s">Stock</button>
+ <div class="sl"><label>OR/IR<select id="fo"><option>All</option><option>OR</option><option>IR</option></select></label><label>Category<select id="fc"><option>All</option><option>Inverter</option><option>Onoff</option><option>PAC</option></select></label><label>Channel (customer)<select id="fd"><option>All</option></select></label></div>
+</div>
+<main>
+<section id="p-m">
+ <div class="row"><div class="box"><h3>Sell Thru 2025 v 2026</h3><div class="in scroll" id="mt1"></div></div><div class="box"><h3>Sell Thru Trend</h3><div class="in"><div class="chart" id="mc1"></div><div class="legend" id="lg1"></div></div></div><div class="cards" id="mk1"></div></div>
+ <div class="row"><div class="box"><h3>Sell Out 2025 v 2026</h3><div class="in scroll" id="mt2"></div></div><div class="box"><h3>Sell Out Trend</h3><div class="in"><div class="chart" id="mc2"></div><div class="legend" id="lg2"></div></div></div><div class="cards" id="mk2"></div></div>
+ <div class="row"><div class="box"><h3>Ch. Stock 2025 v 2026</h3><div class="in scroll" id="mt3"></div></div><div class="box"><h3>Ch. Stock Trend</h3><div class="in"><div class="chart" id="mc3"></div><div class="legend" id="lg3"></div></div></div><div class="cards" id="mk3"></div></div>
+ <p class="note">Year to date = January to the current month. Channel stock is a balance, so the cards show the latest month, not a sum.</p>
+</section>
+<section id="p-w" class="hide">
+ <div class="g2"><div class="box"><h3>TGT vs ACT Sell Out (weekly, 2026)</h3><div class="in"><div class="chart" id="wc1"></div><div class="legend"><span><i style="background:var(--c25)"></i>Actual</span><span><i style="background:var(--c26)"></i>Target</span></div></div></div>
+  <div class="box"><h3>Categorywise Sell Out (monthly, 2026)</h3><div class="in"><div class="chart" id="wc2"></div><div class="legend"><span><i style="background:var(--c25)"></i>Inverter</span><span><i style="background:var(--c24)"></i>Onoff</span><span><i style="background:var(--c26)"></i>PAC</span></div></div></div></div>
+ <div class="cards" id="wk" style="margin-bottom:12px"></div>
+ <div class="g2"><div class="box"><h3>Channelwise Sell Out YTD (share)</h3><div class="in hb" id="wb1"></div></div><div class="box"><h3>Petname Sell Out YTD</h3><div class="in hb" id="wb2"></div></div></div>
+</section>
+<section id="p-s" class="hide">
+ <div class="row" style="grid-template-columns:minmax(0,1.4fr) 300px"><div class="box"><h3>Sell Thru v Stock v Sell Out (weekly)</h3><div class="in"><div class="chart" id="sc1" style="height:240px"></div><div class="legend"><span><i style="background:var(--c24)"></i>Sell Thru</span><span><i style="background:var(--c25)"></i>Sell Out</span><span><i style="background:var(--c26)"></i>Ch. Stock</span></div></div></div>
+  <div class="cards" id="sk" style="grid-template-columns:1fr 1fr;align-content:start"></div></div>
+ <div class="g2"><div class="box"><h3>Channelwise Sell Thru, Sell Out, Latest Stock (last 8 weeks)</h3><div class="in hb3" id="sb1"></div><div class="legend" style="padding-bottom:8px"><span><i style="background:var(--c24)"></i>Sell Thru</span><span><i style="background:var(--c25)"></i>Sell Out</span><span><i style="background:var(--c26)"></i>Latest Stock</span></div></div>
+  <div class="box"><h3>WoS by Channel</h3><div class="in scroll" id="st1"></div></div></div>
+ <div class="box"><h3>WoS by Category &amp; Model</h3><div class="in scroll" id="st2"></div></div>
+ <p class="note">WoS (−8W) = latest stock ÷ average weekly sell-out of the last 8 weeks. WoS (+8W) = latest stock ÷ average weekly target sell-out of the next 8 weeks. Colours on WoS (−8W): under 4 dark red, 4–8 red, 8–12 green, over 12 orange.</p>
+</section>
+</main>
+<script>
+{
+let s=31;const r=()=>(s=s*16807%2147483647)/2147483647;const $=id=>document.getElementById(id);const n=x=>Math.round(x).toLocaleString();
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const CW=48;
+const DL=[['Northstar Electronics','IR',2.2],['Oasis Home Center','IR',1.5],['Palm Retail Group','OR',1.4],['Desert Breeze Appliances','IR',1.1],['Crescent Mart','OR',1],['Harbor Electric','IR',.8],['Summit Stores','OR',.7],['Falcon Home','IR',.5]];
+const PN=[['Inverter','Aura'],['Inverter','Polar'],['Onoff','Breeze'],['Onoff','Mist'],['PAC','Cascade'],['PAC','Tower']];
+const CM=Math.min(11,Math.floor((CW-1)/4.34));const sea=w=>.45+2.4*Math.exp(-((w-25)**2)/80);const mon=w=>Math.min(11,Math.floor((w-1)/4.34));
+const Y=[2024,2025,2026],G={2024:1,2025:.92,2026:1.04};const ROWS=[];
+DL.forEach(([d,oi,sz])=>PN.forEach(([c,p],pi)=>{const b=sz*[9,6,7,5,3,2][pi]*(.7+.6*r());const tc=2.5+13*r()*r()+(r()<.25?8:0);let sk=b*tc;
+ Y.forEach(y=>{for(let w=1;w<=52;w++){if(y===2026&&w>CW)break;const so=Math.round(b*G[y]*sea(w)*(.8+.4*r()));const tgt=Math.round(b*1.05*sea(w));let sh=0;const av=b*G[y]*sea(w+4);if(sk<av*tc*.6)sh=Math.round(av*tc*(1+.3*r())-sk);sk=Math.max(0,sk+sh-so);ROWS.push({d,oi,c,p,y,w,m:mon(w),so,st:sh,sk,tgt})}});
+ for(let w=CW+1;w<=52;w++)ROWS.push({d,oi,c,p,y:2026,w,m:mon(w),so:null,st:null,sk:null,tgt:Math.round(b*1.05*sea(w))})}));
+$('fd').innerHTML='<option>All</option>'+DL.map(x=>`<option>${x[0]}</option>`).join('');
+const F=()=>{const o=$('fo').value,c=$('fc').value,d=$('fd').value;return ROWS.filter(x=>(o==='All'||x.oi===o)&&(c==='All'||x.c===c)&&(d==='All'||x.d===d))};
+const sum=(a,k)=>a.reduce((t,x)=>t+(x[k]||0),0);
+function chart(el,opt){const W=el.clientWidth,H=el.clientHeight,m={l:44,r:opt.y2?40:10,t:16,b:22},N=opt.cats.length;const mx=Math.max(1,...opt.bars.flatMap(b=>b.v),...(opt.lines||[]).flatMap(l=>l.v.filter(v=>v!=null)))*1.12;
+ const X=i=>m.l+(W-m.l-m.r)*(i+.5)/N,Yv=v=>m.t+(H-m.t-m.b)*(1-v/mx);let g='';
+ for(let k=0;k<=4;k++){const v=mx*k/4;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Yv(v)}" y2="${Yv(v)}" stroke="#eef1f4"/><text x="${m.l-5}" y="${Yv(v)+4}" font-size="10" text-anchor="end" fill="#8b96a3">${n(v)}</text>`}
+ const nb=opt.bars.length,bw=Math.min(26,(W-m.l-m.r)/N*.8/Math.max(1,nb));
+ opt.bars.forEach((b,j)=>b.v.forEach((v,i)=>{const x=X(i)-nb*bw/2+j*bw;g+=`<rect x="${x}" y="${Yv(v)}" width="${bw-2}" height="${Yv(0)-Yv(v)}" fill="${b.c}" rx="1.5"/>`;if(opt.barLbl)g+=`<text x="${x+bw/2-1}" y="${Yv(v)-3}" font-size="9" text-anchor="middle" fill="#4a5563">${n(v)}</text>`}));
+ (opt.lines||[]).forEach(l=>{let d='',st=0;l.v.forEach((v,i)=>{if(v==null){st=0;return}d+=(st?'L':'M')+X(i)+','+Yv(v);st=1});g+=`<path d="${d}" fill="none" stroke="${l.c}" stroke-width="2.2" ${l.dash?'stroke-dasharray="5 4"':''}/>`;l.v.forEach((v,i)=>{if(v==null||(l.every&&i%l.every&&i!==l.v.length-1))return;g+=`<circle cx="${X(i)}" cy="${Yv(v)}" r="2.5" fill="${l.c}"/><text x="${X(i)}" y="${Yv(v)-6}" font-size="10" font-weight="600" text-anchor="middle" fill="${l.c}" style="paint-order:stroke;stroke:#fff;stroke-width:3px">${n(v)}</text>`})});
+ if(opt.y2){const v2=opt.y2.v,a=Math.max(...v2.map(Math.abs).filter(isFinite),.01)*1.2,Y2=v=>m.t+(H-m.t-m.b)*(.5-v/a/2);let d='';v2.forEach((v,i)=>d+=(i?'L':'M')+X(i)+','+Y2(v));g+=`<path d="${d}" fill="none" stroke="${opt.y2.c}" stroke-width="2"/>`;v2.forEach((v,i)=>g+=`<rect x="${X(i)-17}" y="${Y2(v)-16}" width="34" height="14" rx="3" fill="#333"/><text x="${X(i)}" y="${Y2(v)-5}" font-size="9.5" text-anchor="middle" fill="#fff">${Math.round(v*100)}%</text>`)}
+ opt.cats.forEach((c,i)=>{if(N>20&&i%Math.ceil(N/12))return;g+=`<text x="${X(i)}" y="${H-6}" font-size="10" text-anchor="middle" fill="#8b96a3">${c}</text>`});el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`}
+const card=(t,v,c)=>`<div class="cd ${c||''}"><h4>${t}</h4><b>${v}</b></div>`;const pct=x=>(x>=0?'':'')+(x*100).toFixed(1)+'%';
+function monthly(){const R=F();const L=[['st','Sell Thru'],['so','Sell Out'],['sk','Ch. Stock']];
+ L.forEach(([k,lab],i)=>{const isS=k==='sk';const val=(y,mm,c)=>{let a=R.filter(x=>x.y===y&&x.m===mm&&(!c||x.c===c));if(isS){const lw=Math.max(...a.map(x=>x.w),0);a=a.filter(x=>x.w===lw)}return sum(a,k)};
+  const months=[...Array(CM+1).keys()];
+  let h='<table><tr><th>Category</th>'+[2025,2026].map(y=>`<th colspan="${months.length>6?1:1}">${y}</th>`).join('')+'</tr>';
+  h='<table><tr><th>Category</th>'+months.map(mm=>`<th>${MON[mm]}</th>`).join('')+'</tr>';
+  ['Inverter','Onoff','PAC'].forEach(c=>{[2025,2026].forEach(y=>{h+=`<tr><td>${c} · ${y}</td>`+months.map(mm=>`<td>${n(val(y,mm,c))}</td>`).join('')+'</tr>'})});
+  [2025,2026].forEach(y=>h+=`<tr class="tot"><td>Total ${y}</td>`+months.map(mm=>`<td>${n(val(y,mm))}</td>`).join('')+'</tr>');$('mt'+(i+1)).innerHTML=h+'</table>';
+  const ser=Y.map(y=>months.map(mm=>val(y,mm)));const gr=months.map((mm,j)=>ser[1][j]?ser[2][j]/ser[1][j]-1:0);
+  chart($('mc'+(i+1)),{cats:months.map(mm=>MON[mm]),bars:[{v:ser[0],c:'#5aa9e6'},{v:ser[1],c:'#1d3c8f'},{v:ser[2],c:'#e8743b'}],y2:{v:gr,c:'#7b3fb0'}});
+  $('lg'+(i+1)).innerHTML=`<span><i style="background:#5aa9e6"></i>${lab} 2024</span><span><i style="background:#1d3c8f"></i>2025</span><span><i style="background:#e8743b"></i>2026</span><span><i style="background:#7b3fb0"></i>Growth % 2026 v 2025</span>`;
+  const y25=isS?val(2025,CM):months.reduce((a,mm)=>a+val(2025,mm),0),y26=isS?val(2026,CM):months.reduce((a,mm)=>a+val(2026,mm),0);
+  $('mk'+(i+1)).innerHTML=card(isS?'2025 Ch. Stock':'2025 '+lab+' YTD',n(y25))+card(isS?'2026 Ch. Stock':'2026 '+lab+' YTD',n(y26))+card('PY '+(isS?'Stock':lab)+' YTD',pct(y25?y26/y25-1:0))})}
+function weekly(){const R=F().filter(x=>x.y===2026);const wk=[...Array(52).keys()].map(i=>i+1);
+ const act=wk.map(w=>w<=CW?sum(R.filter(x=>x.w===w),'so'):null),tg=wk.map(w=>sum(R.filter(x=>x.w===w),'tgt'));
+ chart($('wc1'),{cats:wk.map(w=>'W'+w),bars:[],lines:[{v:act,c:'#1d3c8f',every:6},{v:tg,c:'#e8743b',dash:1,every:6}]});
+ const ms=[...Array(CM+1).keys()];chart($('wc2'),{cats:ms.map(m=>MON[m]),bars:['Inverter','Onoff','PAC'].map((c,i)=>({v:ms.map(m=>sum(R.filter(x=>x.m===m&&x.c===c),'so')),c:['#1d3c8f','#5aa9e6','#e8743b'][i]}))});
+ const A=sum(R,'so'),T=sum(R.filter(x=>x.w<=CW),'tgt');$('wk').innerHTML=card('Target Achiev %',pct(T?A/T:0),'or')+card('ACT Sell Out YTD',n(A))+card('TGT Sell Out YTD',n(T));
+ const hb=(el,arr,col,share)=>{const mx=Math.max(...arr.map(a=>a[1]),1),tot=arr.reduce((a,b)=>a+b[1],0);$(el).innerHTML=arr.map(([l,v])=>`<div><span>${l}</span><i style="width:${v/mx*100}%;background:${col}"></i><span>${share?(v/tot*100).toFixed(1)+'%':n(v)}</span></div>`).join('')};
+ hb('wb1',DL.map(d=>[d[0],sum(R.filter(x=>x.d===d[0]),'so')]).sort((a,b)=>b[1]-a[1]),'#1d3c8f',1);
+ hb('wb2',PN.map(p=>[p[1]+' · '+p[0],sum(R.filter(x=>x.p===p[1]),'so')]).sort((a,b)=>b[1]-a[1]),'#e8743b')}
+const col=w=>w<4?'#8B0000':w<8?'#FF6347':w<=12?'#2ECC71':'#FFA500';
+function stock(){const R=F().filter(x=>x.y===2026);const ws=[...Array(16).keys()].map(i=>CW-15+i);
+ chart($('sc1'),{cats:ws.map(w=>'W'+w),bars:[],lines:[{v:ws.map(w=>sum(R.filter(x=>x.w===w),'sk')),c:'#e8743b',every:3},{v:ws.map(w=>sum(R.filter(x=>x.w===w),'st')),c:'#5aa9e6',every:3},{v:ws.map(w=>sum(R.filter(x=>x.w===w),'so')),c:'#1d3c8f',every:3}]});
+ const l8=R.filter(x=>x.w>CW-8&&x.w<=CW),cur=R.filter(x=>x.w===CW),nx=R.filter(x=>x.w>CW&&x.w<=CW+8);
+ const wos=(a8,c,nxx)=>{const so=sum(a8,'so')/8,sk=sum(c,'sk'),t=sum(nxx,'tgt')/Math.max(1,new Set(nxx.map(x=>x.w)).size);return[sk,so?sk/so:0,t?sk/t:0]};
+ const [sk,wm,wp]=wos(l8,cur,nx);$('sk').innerHTML=card('Sell Thru (8 wks)',n(sum(l8,'st')))+card('Sell Out (8 wks)',n(sum(l8,'so')))+card('Current Stock with Dealers',n(sk))+card('',' ')+card('WoS −8W',wm.toFixed(2),'or')+card('WoS +8W',wp.toFixed(2),'or');
+ $('sk').children[3].style.visibility='hidden';
+ const dl=DL.map(d=>{const f=x=>x.d===d[0];const [k,m,p]=wos(l8.filter(f),cur.filter(f),nx.filter(f));return{d:d[0],st:sum(l8.filter(f),'st'),so:sum(l8.filter(f),'so'),k,m,p}}).filter(o=>o.so||o.k).sort((a,b)=>b.so-a.so);
+ const mx=Math.max(1,...dl.flatMap(o=>[o.st,o.so,o.k]));$('sb1').innerHTML=dl.map(o=>`<div><span>${o.d}</span><span class="b"><i style="width:${o.st/mx*100}%;background:#5aa9e6"></i><i style="width:${o.so/mx*100}%;background:#1d3c8f"></i><i style="width:${o.k/mx*100}%;background:#e8743b"></i></span></div>`).join('');
+ const tb=(rows,first)=>'<table><tr><th>'+first+'</th><th>Sell Thru</th><th>Sell Out</th><th>Latest Stock</th><th>WoS (−8W)</th><th>WoS (+8W)</th></tr>'+rows.map(o=>`<tr><td>${o.d}</td><td>${n(o.st)}</td><td>${n(o.so)}</td><td>${n(o.k)}</td><td class="wos" style="color:${col(o.m)}">${o.m.toFixed(2)}</td><td>${o.p.toFixed(2)}</td></tr>`).join('')+'</table>';
+ $('st1').innerHTML=tb(dl,'Channel');
+ const pr=PN.map(([c,p])=>{const f=x=>x.p===p;const [k,m,pp]=wos(l8.filter(f),cur.filter(f),nx.filter(f));return{d:c+' · '+p,st:sum(l8.filter(f),'st'),so:sum(l8.filter(f),'so'),k,m,p:pp}}).filter(o=>o.so||o.k);$('st2').innerHTML=tb(pr,'Category · Model')}
+let page='m';function draw(){({m:monthly,w:weekly,s:stock})[page]()}
+document.querySelectorAll('.pg').forEach(b=>b.onclick=()=>{page=b.dataset.p;document.querySelectorAll('.pg').forEach(x=>x.classList.toggle('on',x===b));['m','w','s'].forEach(p=>$('p-'+p).classList.toggle('hide',p!==page));draw()});
+['fo','fc','fd'].forEach(k=>$(k).onchange=draw);let to;addEventListener('resize',()=>{clearTimeout(to);to=setTimeout(draw,150)});draw();
+}
+</script>
+<script src="auth.js"></script><script>if(typeof DemoAuth!=='undefined')DemoAuth.init({noLogin:true});</script>
+</body></html>

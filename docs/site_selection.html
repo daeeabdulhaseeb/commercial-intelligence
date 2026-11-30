@@ -33,6 +33,14 @@ ul.src{font-size:12.5px;color:var(--soft);padding-left:18px}ul.src li{margin:4px
 .how .hw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:8px}
 .how h4{font-size:12px;color:#4a5563;margin-bottom:4px}.how ol,.how ul{padding-left:18px}.how li{margin:3px 0;color:#141b24}
 .how .say{margin-top:8px;padding:8px 10px;background:#e3f4f5;border-radius:6px;font-size:12.5px}
+.kpi{position:relative}
+.kpi .ib{position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;border:1px solid #bfe3e6;background:#fff;color:#0e7c86;font:italic 700 11px Georgia,serif;cursor:pointer;line-height:16px;padding:0}
+.kpi .ib:hover,.kpi.open .ib{background:#0e7c86;color:#fff}
+.kpi em{display:none!important}.kpi.open em{display:block!important}
+details.ix{margin-top:6px}details.ix>summary{list-style:none;cursor:pointer;font-size:12px;color:#0e7c86;display:inline-flex;align-items:center;gap:5px}
+details.ix>summary::-webkit-details-marker{display:none}
+details.ix>summary::before{content:"i";width:16px;height:16px;border-radius:50%;border:1px solid #bfe3e6;font:italic 700 10px Georgia,serif;display:inline-flex;align-items:center;justify-content:center}
+details.ix[open]>summary::before{background:#0e7c86;color:#fff}
 </style></head><body>
 <div class="top"><a href="index.html">← All reports</a>
 <h1>Showroom Site Selection <span class="tag">Concept · synthetic data</span></h1>
@@ -53,12 +61,12 @@ ul.src{font-size:12.5px;color:var(--soft);padding-left:18px}ul.src li{margin:4px
    <li><b>Our presence:</b> our dealers' sell-out by district</li></ul></div>
  </div>
  <div>
-  <div class="card"><h2 id="tt">Top districts</h2><div class="scroll"><table><thead><tr><th>#</th><th>District</th><th>Score</th><th>Units handed over, 12–24 mo</th><th>Villa share</th><th>Price change YoY</th><th>Price level</th><th>Competitor stores</th><th>Our dealer nearby</th><th>Read</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+  <div class="card"><h2 id="tt">Top districts</h2><div class="scroll"><table><thead><tr><th>#</th><th>District</th><th>Score</th><th>Units handed over, 12–24 mo</th><th>Villa share</th><th>Price change YoY</th><th>Price level</th><th>Competitor stores</th><th>Our dealer nearby</th><th>Read</th></tr></thead><tbody id="tb"></tbody></table></div><details class="ix"><summary>How it’s calculated</summary><div style="font-size:12.5px;color:#4a5563;background:#f3f9fa;border-radius:6px;padding:8px 10px;margin-top:8px" id="sx"></div></details></div>
   <div class="card"><h2>Demand coming vs price already paid</h2><div class="chart" id="ch"></div><p class="note">Best spots sit top-left: lots of homes coming, prices still low. Bubble size = score. Teal = top 3.</p></div>
  </div>
 </div>
 </main>
-<script>
+<script>if(location.search.indexOf('embed')>-1){document.querySelector('.top').style.display='none';document.body.style.background='transparent';document.querySelector('main').style.padding='0'}
 {
 let s=4242;const r=()=>(s=s*16807%2147483647)/2147483647;const $=id=>document.getElementById(id);const n=x=>Math.round(x).toLocaleString();
 const DI=[['Riyadh','North Hills'],['Riyadh','Al-Narjis East'],['Riyadh','Khuzama Gardens'],['Riyadh','East Ring Extension'],['Riyadh','South Valley'],['Riyadh','Sedra Fields'],['Jeddah','North Obhur'],['Jeddah','Al-Fayhaa New'],['Jeddah','Southern Corridor'],['Jeddah','Lake District'],['Eastern','Dhahran Hills'],['Eastern','Khobar North'],['Eastern','Dammam Waterfront'],['Eastern','Qatif Road']];
@@ -70,6 +78,7 @@ function run(){const W={};F.forEach(f=>{W[f[0]]=+$('w_'+f[0]).value;$('v_'+f[0])
  const city=$('city').value;D.forEach(o=>{o.score=F.reduce((a,f)=>{const z=norm(f[0],o);return a+W[f[0]]*(f[3]>0?z:1-z)},0)/tw*100});
  const L=D.filter(o=>city==='All'||o.c===city).sort((a,b)=>b.score-a.score);$('tt').textContent='Top districts'+(city==='All'?'':' · '+city);
  $('tb').innerHTML=L.map((o,i)=>{const read=o.own&&i<3?['p-a','Check overlap with our dealer']:i<3?['p-g','Shortlist: lease early']:o.mom>.12&&o.lvl>6000?['p-r','Already expensive']:['p-a','Watch'];return `<tr><td>${i+1}</td><td>${o.d} <span style="color:#8b96a3">· ${o.c}</span></td><td><span class="bar" style="width:${o.score*.6}px"></span>${o.score.toFixed(0)}</td><td>${n(o.units)}</td><td>${Math.round(o.villa*100)}%</td><td>${o.mom>=0?'+':''}${(o.mom*100).toFixed(1)}%</td><td>${n(o.lvl)} / m²</td><td>${o.comp}</td><td>${o.own?'Yes':'No'}</td><td><span class="pill ${read[0]}">${read[1]}</span></td></tr>`}).join('');
+ {const o=L[0];const parts=F.map(f=>{const z=norm(f[0],o),s=f[3]>0?z:1-z;return `${f[1].split(' (')[0].toLowerCase()} ${Math.round(s*100)} × ${W[f[0]]}`});$('sx').innerHTML=`<b>Worked example, #1 ${o.d}:</b> each factor is scored 0–100 against the other districts (100 = best), then weighted by the sliders: ${parts.join(' + ')}, ÷ ${tw} total weight = <b>${o.score.toFixed(0)}</b>.`}
  const el=$('ch'),Wd=el.clientWidth,H=el.clientHeight,m={l:54,r:16,t:14,b:34},xs=L.map(o=>o.units),ys=L.map(o=>o.lvl),x0=0,x1=Math.max(...xs)*1.1,y0=Math.min(...ys)*.85,y1=Math.max(...ys)*1.08;
  const X=v=>m.l+(Wd-m.l-m.r)*(v-x0)/(x1-x0),Y=v=>m.t+(H-m.t-m.b)*(1-(v-y0)/(y1-y0));let g='';
  for(let q=0;q<=4;q++){const v=y0+(y1-y0)*q/4,u=x0+(x1-x0)*q/4;g+=`<line x1="${m.l}" x2="${Wd-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eef1f4"/><text x="${m.l-6}" y="${Y(v)+4}" font-size="10" text-anchor="end" fill="#8b96a3">${n(v)}</text><text x="${X(u)}" y="${H-16}" font-size="10" text-anchor="middle" fill="#8b96a3">${n(u)}</text>`}
@@ -80,4 +89,5 @@ document.querySelectorAll('#ws input').forEach(e=>e.addEventListener('input',run
 }
 </script>
 <script src="auth.js"></script><script>if(typeof DemoAuth!=='undefined')DemoAuth.init({noLogin:true});</script>
+<script>document.addEventListener('click',e=>{const b=e.target.closest('.ib');if(b){b.parentElement.classList.toggle('open');e.stopPropagation()}},true);</script>
 </body></html>
