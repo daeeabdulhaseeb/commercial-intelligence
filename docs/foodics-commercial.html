@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foodics KSA — Merchant Retention, Pay &amp; Capital Expansion Console</title>
+<meta name="description" content="Illustrative KSA F&B merchant expansion, silent-churn detection, and territory commercial intelligence console built by Mohammed Abdul Haseeb.">
+<script src="./vendor/chart.umd.min.js"></script>
+<style>
+:root{
+  --ink:#111827; --ink-soft:#4b5563; --ink-faint:#6b7280;
+  --line:#e5e7eb; --paper:#ffffff; --canvas:#f7f7fb;
+  --brand:#4f46e5; --brand-soft:#eef2ff; --brand-dark:#3730a3;
+  --green:#15803d; --green-soft:#dcfce7;
+  --amber:#b45309; --amber-soft:#fef3c7;
+  --red:#b91c1c; --red-soft:#fee2e2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--canvas);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+.topbar{background:#1e1b4b;color:#e0e7ff;font-size:12px;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.topbar strong{color:#a5b4fc}
+.topbar a{color:#c7d2fe;text-decoration:none;font-weight:600}
+.topbar a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 64px}
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:28px 30px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--brand-soft);color:var(--brand-dark);font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+h1{font-size:26px;font-weight:750;letter-spacing:-0.025em;line-height:1.15;margin-bottom:8px}
+.sub{font-size:13.5px;color:var(--ink-soft);max-width:680px}
+.hero-cta{display:flex;flex-direction:column;gap:8px;min-width:210px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border-radius:10px;font-size:12.5px;font-weight:650;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:all .14s ease}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-ghost{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:#9ca3af;background:#f9fafb}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.kpi-label{font-size:11.5px;font-weight:600;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em}
+.kpi-val{font-size:26px;font-weight:780;letter-spacing:-0.02em;margin:6px 0 4px}
+.kpi-val.ind{color:var(--brand-dark)}
+.kpi-val.grn{color:var(--green)}
+.kpi-delta{font-size:12px;font-weight:600;color:var(--ink-soft)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:20px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.panel h2{font-size:16.5px;font-weight:700;letter-spacing:-0.01em}
+.panel-sub{font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+select{font:inherit;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:var(--canvas);color:var(--ink);cursor:pointer}
+.sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.slider-box{background:var(--canvas);border:1px solid var(--line);border-radius:12px;padding:14px}
+.slider-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.slider-top label{font-size:12px;font-weight:650}
+.slider-top output{font-size:14px;font-weight:800;color:var(--brand-dark)}
+.slider-box input[type=range]{width:100%;accent-color:var(--brand);cursor:pointer}
+.slider-hint{font-size:11px;color:var(--ink-faint);margin-top:6px}
+.grid2{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;margin-bottom:20px}
+.ch{position:relative;height:260px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-size:11px;font-weight:700;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;padding:10px;border-bottom:1px solid var(--line);background:#f9fafb}
+td{padding:11px 10px;border-bottom:1px solid #f3f4f6;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:650}
+.pill{display:inline-block;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:650}
+.p-red{background:var(--red-soft);color:var(--red)}
+.p-amber{background:var(--amber-soft);color:var(--amber)}
+.p-green{background:var(--green-soft);color:var(--green)}
+.p-ind{background:var(--brand-soft);color:var(--brand-dark)}
+.foot{background:#1e1b4b;color:#cbd5e1;border-radius:16px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.foot h3{color:#fff;font-size:16px;margin-bottom:4px}
+.foot p{font-size:12.5px;color:#a5b4fc;max-width:620px}
+.foot-links{display:flex;gap:10px;flex-wrap:wrap}
+.foot-links a{padding:9px 14px;border-radius:9px;font-size:12px;font-weight:650;text-decoration:none}
+.fl-main{background:#6366f1;color:#fff}
+.fl-sec{background:#312e81;color:#e0e7ff;border:1px solid #4338ca}
+@media(max-width:960px){.kpis{grid-template-columns:repeat(2,1fr)}.sliders,.grid2{grid-template-columns:1fr}}
+@media(max-width:560px){.kpis{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><strong>ILLUSTRATIVE COMMERCIAL CONSOLE</strong> &middot; Built for Foodics KSA (Synthetic Merchant Cohort, Zero Proprietary Data)</div>
+  <div>Author: Mohammed Abdul Haseeb &middot; <a href="./index.html">Inspect Full Live B2B Platform &rarr;</a></div>
+</div>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="badge">Product &amp; Commercial Intelligence &middot; KSA F&amp;B Ecosystem</div>
+      <h1>KSA Merchant Retention, Pay &amp; Capital Cross-Sell Console</h1>
+      <p class="sub">Following my Senior PM application, I built a compact prototype showing the exact commercial-intelligence architecture I deployed for a major Saudi B2B enterprise (SAR 20M pipeline impact) adapted to KSA F&amp;B POS cohorts: detecting silent ticket-velocity decay early and surfacing high-GMV accounts ready for Foodics Pay, Capital, and Inventory upsell.</p>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="./index.html">Open Full Production Demo</a>
+      <a class="btn btn-ghost" href="mailto:daeeabdulhaseeb@gmail.com?subject=Foodics%20KSA%20Commercial%20Console">Contact Abdul (Riyadh, Jan 1)</a>
+    </div>
+  </section>
+
+  <section class="kpis">
+    <div class="kpi">
+      <div class="kpi-label">Pay &amp; Capital Cross-Sell Pool</div>
+      <div class="kpi-val ind" id="kCross">SAR 6.4M</div>
+      <div class="kpi-delta" id="kCrossSub">High-GMV POS accounts lacking fintech attach</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Silent-Churn ARR Flagged</div>
+      <div class="kpi-val" id="kRisk">SAR 2.1M</div>
+      <div class="kpi-delta" id="kRiskSub">Ticket velocity down &gt;18% over 21 days</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Modeled Net Revenue Retention</div>
+      <div class="kpi-val grn" id="kNrr">114.8%</div>
+      <div class="kpi-delta" id="kNrrSub">Driven by fintech attach + early win-back</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">12-Mo Incremental Value</div>
+      <div class="kpi-val ind" id="kTotal">SAR 8.5M</div>
+      <div class="kpi-delta" id="kTotalSub">Filtered cohort annualized impact</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Cohort Filters &amp; Commercial Execution Levers</h2>
+        <div class="panel-sub">Filter by KSA region or F&amp;B vertical and simulate commercial attach &amp; win-back execution.</div>
+      </div>
+      <div class="filters">
+        <select id="fRegion">
+          <option value="ALL">All KSA Regions</option>
+          <option value="Riyadh">Riyadh Central</option>
+          <option value="Jeddah">Jeddah / West</option>
+          <option value="Dammam">Dammam / East</option>
+        </select>
+        <select id="fSeg">
+          <option value="ALL">All F&amp;B Verticals</option>
+          <option value="QSR">QSR Multi-Branch</option>
+          <option value="Coffee">Specialty Coffee</option>
+          <option value="Cloud">Cloud Kitchens</option>
+          <option value="Casual">Casual Dining</option>
+        </select>
+      </div>
+    </div>
+    <div class="sliders">
+      <div class="slider-box">
+        <div class="slider-top"><label for="sAttach">Pay / Capital Attach Lift</label><output id="oAttach">+14%</output></div>
+        <input id="sAttach" type="range" min="2" max="30" step="1" value="14">
+        <div class="slider-hint">Targeted bundling into top-quartile GMV POS branches.</div>
+      </div>
+      <div class="slider-box">
+        <div class="slider-top"><label for="sWinback">Silent-Churn Save Rate</label><output id="oWinback">42%</output></div>
+        <input id="sWinback" type="range" min="10" max="75" step="1" value="42">
+        <div class="slider-hint">CSM alert triggered automatically after 14-day ticket dip.</div>
+      </div>
+      <div class="slider-box">
+        <div class="slider-top"><label for="sAlert">Alert Trigger Threshold</label><output id="oAlert">14 days</output></div>
+        <input id="sAlert" type="range" min="7" max="30" step="1" value="14">
+        <div class="slider-hint">Faster detection shortens rep response cycle before renewal.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel" style="margin-bottom:0">
+      <div class="panel-head">
+        <div>
+          <h2>Expansion vs At-Risk ARR by Region (SAR K)</h2>
+          <div class="panel-sub">Fintech attach upside compared against silent-churn exposure</div>
+        </div>
+      </div>
+      <div class="ch"><canvas id="cReg"></canvas></div>
+    </div>
+    <div class="panel" style="margin-bottom:0">
+      <div class="panel-head">
+        <div>
+          <h2>Module Whitespace Penetration (%)</h2>
+          <div class="panel-sub">Active POS base adoption across core ecosystem modules</div>
+        </div>
+      </div>
+      <div class="ch"><canvas id="cMod"></canvas></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Next-Best-Action Merchant Queue (Role-Based Rep View)</h2>
+        <div class="panel-sub">Auto-prioritized daily call list separating high-propensity upsells from silent-churn rescues</div>
+      </div>
+    </div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Illustrative Merchant Group</th>
+            <th>Region / Vertical</th>
+            <th class="num">Branches</th>
+            <th class="num">30d Ticket Trend</th>
+            <th>Whitespace Module</th>
+            <th class="num">Est. Annual Value</th>
+            <th>Signal &amp; Recommended Action</th>
+          </tr>
+        </thead>
+        <tbody id="mBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div>
+      <h3>Mohammed Abdul Haseeb &middot; Riyadh, Saudi Arabia</h3>
+      <p>Built production Python/ERP commercial analytics &amp; role-based sales scorecards for a major Riyadh B2B group (SAR 20M pipeline impact, SAR 80M tracked proposals) &middot; Ex-Co-Founder &amp; COO at Servii Automotives (3.5 yrs) &middot; B.Tech NIT Warangal &middot; PMP &middot; MSc ML &amp; AI (in progress) &middot; Available Jan 1.</p>
+    </div>
+    <div class="foot-links">
+      <a class="fl-main" href="./index.html">Live B2B Platform &rarr;</a>
+      <a class="fl-sec" href="https://www.linkedin.com/in/daeeabdul" target="_blank">LinkedIn</a>
+      <a class="fl-sec" href="https://wa.me/966566004657" target="_blank">WhatsApp</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+const MERCHANTS = [
+  { name: 'Najd Roastery Collective', reg: 'Riyadh', seg: 'Coffee', branches: 14, trend: +19, miss: 'Foodics Pay + Capital', val: 420, risk: 'Expand', act: 'Pre-approved Capital working-cap offer' },
+  { name: 'Al-Waha Flame QSR', reg: 'Riyadh', seg: 'QSR', branches: 22, trend: -24, miss: 'Inventory Sync', val: 380, risk: 'Churn', act: 'Urgent CSM check-in: 4 branches offline' },
+  { name: 'Red Sea Cloud Bites', reg: 'Jeddah', seg: 'Cloud', branches: 9, trend: +31, miss: 'Foodics Pay + KDS', val: 295, risk: 'Expand', act: 'Bundle Pay MDR discount w/ aggregator hub' },
+  { name: 'Corniche Artisan Bakery', reg: 'Jeddah', seg: 'Casual', branches: 11, trend: -19, miss: 'Loyalty CRM', val: 240, risk: 'Churn', act: 'Re-onboard branch ops mgr + ticket audit' },
+  { name: 'Sharqiyah Brew Co.', reg: 'Dammam', seg: 'Coffee', branches: 16, trend: +14, miss: 'Foodics Capital', val: 350, risk: 'Expand', act: 'Pitch Q1 branch-expansion financing' },
+  { name: 'Diriyah Grill House', reg: 'Riyadh', seg: 'Casual', branches: 7, trend: +26, miss: 'Foodics Pay', val: 215, risk: 'Expand', act: 'One-click terminal migration quote' },
+  { name: 'Gulf Fast Kitchens', reg: 'Dammam', seg: 'Cloud', branches: 13, trend: -28, miss: 'Inventory + Supply', val: 310, risk: 'Churn', act: 'Exec save call before annual contract lock' },
+  { name: 'Hijaz Street Burger', reg: 'Jeddah', seg: 'QSR', branches: 18, trend: +11, miss: 'Foodics Pay + Self-Order', val: 460, risk: 'Expand', act: 'Pilot kiosk upsell across top 5 malls' }
+];
+
+let regChart, modChart;
+
+function fmtSAR(k) {
+  if (k >= 1000) return 'SAR ' + (k / 1000).toFixed(1) + 'M';
+  return 'SAR ' + Math.round(k).toLocaleString() + 'K';
+}
+
+function update() {
+  const reg = document.getElementById('fRegion').value;
+  const seg = document.getElementById('fSeg').value;
+  const attach = parseInt(document.getElementById('sAttach').value, 10);
+  const winback = parseInt(document.getElementById('sWinback').value, 10);
+  const alertDays = parseInt(document.getElementById('sAlert').value, 10);
+
+  document.getElementById('oAttach').textContent = '+' + attach + '%';
+  document.getElementById('oWinback').textContent = winback + '%';
+  document.getElementById('oAlert').textContent = alertDays + ' days';
+
+  const rows = MERCHANTS.filter(m => (reg === 'ALL' || m.reg === reg) && (seg === 'ALL' || m.seg === seg));
+  const scale = 3.2; // scale illustrative sample table to regional portfolio cohort
+  const alertBoost = Math.max(0.75, 1 + (18 - alertDays) * 0.02);
+
+  const expandPoolK = rows.filter(r => r.risk === 'Expand').reduce((s, r) => s + r.val, 0) * scale * (attach / 14);
+  const riskPoolK = rows.filter(r => r.risk === 'Churn').reduce((s, r) => s + r.val, 0) * scale;
+  const savedK = riskPoolK * (winback / 100) * alertBoost;
+  const totalK = expandPoolK + savedK;
+  const nrr = Math.min(132, 101.5 + (attach * 0.65) + (winback * 0.10) * alertBoost);
+
+  document.getElementById('kCross').textContent = fmtSAR(expandPoolK);
+  document.getElementById('kRisk').textContent = fmtSAR(riskPoolK);
+  document.getElementById('kNrr').textContent = nrr.toFixed(1) + '%';
+  document.getElementById('kTotal').textContent = fmtSAR(totalK);
+  document.getElementById('kTotalSub').textContent = fmtSAR(savedK) + ' churn rescued + ' + fmtSAR(expandPoolK) + ' cross-sell';
+
+  document.getElementById('mBody').innerHTML = rows.map(m => {
+    const trCls = m.trend >= 0 ? 'p-green' : 'p-red';
+    const sigCls = m.risk === 'Expand' ? 'p-ind' : 'p-amber';
+    return `<tr>
+      <td><strong>${m.name}</strong></td>
+      <td>${m.reg} &middot; ${m.seg}</td>
+      <td class="num">${m.branches}</td>
+      <td class="num"><span class="pill ${trCls}">${m.trend > 0 ? '+' : ''}${m.trend}%</span></td>
+      <td>${m.miss}</td>
+      <td class="num">SAR ${m.val}K</td>
+      <td><span class="pill ${sigCls}">${m.risk}</span> ${m.act}</td>
+    </tr>`;
+  }).join('');
+
+  const regions = ['Riyadh', 'Jeddah', 'Dammam'];
+  const expByReg = regions.map(rg => Math.round(MERCHANTS.filter(m => m.reg === rg && (seg === 'ALL' || m.seg === seg) && m.risk === 'Expand').reduce((s, m) => s + m.val, 0) * scale * (attach / 14)));
+  const rskByReg = regions.map(rg => Math.round(MERCHANTS.filter(m => m.reg === rg && (seg === 'ALL' || m.seg === seg) && m.risk === 'Churn').reduce((s, m) => s + m.val, 0) * scale));
+
+  if (regChart) {
+    regChart.data.datasets[0].data = expByReg;
+    regChart.data.datasets[1].data = rskByReg;
+    regChart.update('none');
+  }
+  if (modChart) {
+    modChart.data.datasets[0].data = [100, Math.min(95, 58 + attach), Math.min(90, 44 + Math.round(attach * 0.8)), Math.min(85, 31 + Math.round(attach * 0.9)), Math.min(88, 22 + Math.round(attach * 0.7))];
+    modChart.update('none');
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  regChart = new Chart(document.getElementById('cReg'), {
+    type: 'bar',
+    data: {
+      labels: ['Riyadh Central', 'Jeddah / West', 'Dammam / East'],
+      datasets: [
+        { label: 'Pay/Capital Cross-Sell (SAR K)', data: [], backgroundColor: '#4f46e5', borderRadius: 6 },
+        { label: 'Silent-Churn Exposure (SAR K)', data: [], backgroundColor: '#f59e0b', borderRadius: 6 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } }, scales: { y: { grid: { color: '#f3f4f6' } }, x: { grid: { display: false } } } }
+  });
+
+  modChart = new Chart(document.getElementById('cMod'), {
+    type: 'bar',
+    data: {
+      labels: ['Core POS', 'Foodics Pay', 'Inventory', 'Self-Order/KDS', 'Capital'],
+      datasets: [{ label: 'Penetration % (Modeled)', data: [], backgroundColor: ['#1e1b4b','#4f46e5','#6366f1','#818cf8','#10b981'], borderRadius: 6 }]
+    },
+    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { max: 100, grid: { color: '#f3f4f6' } }, y: { grid: { display: false } } } }
+  });
+
+  ['fRegion','fSeg','sAttach','sWinback','sAlert'].forEach(id => {
+    document.getElementById(id).addEventListener('input', update);
+    document.getElementById(id).addEventListener('change', update);
+  });
+  update();
+});
+</script>
+</body>
+</html>

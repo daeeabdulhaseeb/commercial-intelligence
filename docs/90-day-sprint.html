@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>90-Day Commercial Intelligence &amp; Pipeline Turnaround Sprint — Riyadh</title>
+<meta name="description" content="Zero-risk 90-day embedded Commercial Intelligence, ERP/CRM reporting automation, and pipeline recovery sprint for Riyadh B2B leaders and VC/PE portfolio companies.">
+<script src="./vendor/chart.umd.min.js"></script>
+<style>
+:root{
+  --ink:#0f172a; --ink-soft:#475569; --ink-faint:#64748b;
+  --line:#e2e8f0; --paper:#ffffff; --canvas:#f8fafc;
+  --blue:#1d4ed8; --blue-soft:#eff6ff; --blue-dark:#1e3a8a;
+  --green:#15803d; --green-soft:#dcfce7;
+  --amber:#b45309; --amber-soft:#fef3c7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--canvas);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+.topbar{background:#0f172a;color:#e2e8f0;font-size:12px;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.topbar strong{color:#60a5fa}
+.topbar a{color:#93c5fd;text-decoration:none;font-weight:600}
+.wrap{max-width:1080px;margin:0 auto;padding:30px 20px 64px}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%);color:#fff;border-radius:18px;padding:34px 34px 30px;margin-bottom:22px}
+.badge{display:inline-block;background:rgba(96,165,250,.18);color:#bfdbfe;border:1px solid rgba(147,197,253,.3);font-size:11px;font-weight:700;padding:4px 11px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
+.hero h1{font-size:30px;font-weight:780;letter-spacing:-0.025em;line-height:1.15;margin-bottom:10px;max-width:780px}
+.hero p{font-size:14.5px;color:#cbd5e1;max-width:740px;margin-bottom:20px}
+.proof-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.proof{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 16px}
+.proof strong{display:block;font-size:20px;color:#fff;font-weight:780}
+.proof span{font-size:11.5px;color:#cbd5e1}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-bottom:20px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.panel h2{font-size:18px;font-weight:750;letter-spacing:-0.015em}
+.panel-sub{font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.preset{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--canvas);color:var(--ink-soft);font-size:12px;font-weight:650;cursor:pointer}
+.preset.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.calc-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:start}
+.slider-box{background:var(--canvas);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.slider-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.slider-top label{font-size:12.5px;font-weight:650}
+.slider-top output{font-size:15px;font-weight:800;color:var(--blue)}
+.slider-box input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer}
+.slider-hint{font-size:11px;color:var(--ink-faint);margin-top:5px}
+.out-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:14px}
+.out{background:var(--blue-soft);border:1px solid #bfdbfe;border-radius:12px;padding:14px 16px}
+.out.green{background:var(--green-soft);border-color:#bbf7d0}
+.out-l{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft)}
+.out-v{font-size:23px;font-weight:800;color:var(--blue-dark);margin-top:4px}
+.out.green .out-v{color:var(--green)}
+.ch{position:relative;height:185px}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tab{padding:8px 16px;border-radius:9px;border:1px solid var(--line);background:var(--canvas);color:var(--ink-soft);font-size:12.5px;font-weight:700;cursor:pointer}
+.tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.phase-box{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.p-card{background:var(--canvas);border:1px solid var(--line);border-radius:12px;padding:16px}
+.p-card h3{font-size:14px;font-weight:700;margin-bottom:6px;color:var(--ink)}
+.p-card p{font-size:12.5px;color:var(--ink-soft)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;font-weight:700;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;padding:10px 12px;border-bottom:1px solid var(--line);background:#f8fafc}
+td{padding:12px;border-bottom:1px solid #f1f5f9}
+tr:last-child td{border-bottom:none}
+.hi{background:#eff6ff;font-weight:650;color:var(--blue-dark)}
+.cta-bar{background:#0f172a;color:#e2e8f0;border-radius:16px;padding:26px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta-bar h3{color:#fff;font-size:18px;margin-bottom:5px}
+.cta-bar p{font-size:13px;color:#94a3b8;max-width:580px}
+.cta-btns{display:flex;gap:10px;flex-wrap:wrap}
+.cta-btns a{padding:11px 16px;border-radius:10px;font-size:12.5px;font-weight:700;text-decoration:none}
+.b-pri{background:#2563eb;color:#fff}
+.b-sec{background:#1e293b;color:#e2e8f0;border:1px solid #334155}
+@media(max-width:900px){.proof-strip{grid-template-columns:repeat(2,1fr)}.calc-grid,.phase-box{grid-template-columns:1fr}}
+@media(max-width:540px){.proof-strip,.out-grid{grid-template-columns:1fr}.hero h1{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><strong>RIYADH B2B &amp; PORTFOLIO OPERATOR BRIEF</strong> &middot; Available Immediately (January 1)</div>
+  <div>Mohammed Abdul Haseeb &middot; <a href="./index.html">Inspect Live Executive Platform &rarr;</a></div>
+</div>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="badge">Zero-Risk Embedded Builder &middot; Starts Jan 1 in Riyadh</div>
+    <h1>90-Day Commercial Intelligence &amp; Pipeline Turnaround Sprint</h1>
+    <p>Most Riyadh B2B groups and scaling portfolio companies sit on messy ERP/CRM exports, blind lapsed-account churn, and slow Monday Excel packs. Instead of paying SAR 300K+ for consultant slides or waiting 5 months to hire, embed a builder-operator on January 1 to ship live role-based software in 30 days, with full option to convert permanent.</p>
+    <div class="proof-strip">
+      <div class="proof"><strong>SAR 20M</strong><span>B2B pipeline impact delivered in Riyadh (SAR 10M market intel + SAR 10M win-back)</span></div>
+      <div class="proof"><strong>SAR 80M</strong><span>Commercial proposals tracked &amp; governed across SAR 100M+ projects</span></div>
+      <div class="proof"><strong>Zero License Cost</strong><span>Self-built Python/ERP role-based web platform replacing manual decks</span></div>
+      <div class="proof"><strong>8 Yrs Operator</strong><span>Ex-Co-Founder &amp; COO (3.5 yrs) &middot; NIT Warangal &middot; PMP &middot; LSSGB</span></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Commercial Leakage &amp; Pipeline Recovery Calculator</h2>
+        <div class="panel-sub">Adjust your annual B2B revenue and leakage baseline to model conservative 12-month recoverable value.</div>
+      </div>
+      <div class="presets">
+        <button class="preset active" data-p="dist">B2B Distribution / HVAC</button>
+        <button class="preset" data-p="ind">Industrial / EPC</button>
+        <button class="preset" data-p="saas">Series A-C PortCo</button>
+      </div>
+    </div>
+    <div class="calc-grid">
+      <div>
+        <div class="slider-box">
+          <div class="slider-top"><label for="sRev">Annual B2B Revenue</label><output id="oRev">SAR 180M</output></div>
+          <input id="sRev" type="range" min="20" max="500" step="10" value="180">
+          <div class="slider-hint">Total B2B commercial, project, or recurring enterprise revenue.</div>
+        </div>
+        <div class="slider-box">
+          <div class="slider-top"><label for="sDorm">Dormant / Lapsed Account Share</label><output id="oDorm">14%</output></div>
+          <input id="sDorm" type="range" min="4" max="32" step="1" value="14">
+          <div class="slider-hint">Active historical buyers with zero invoices in last 6 to 12 months.</div>
+        </div>
+        <div class="slider-box" style="margin-bottom:0">
+          <div class="slider-top"><label for="sLeak">Unfollowed Quote / Margin Leakage</label><output id="oLeak">6%</output></div>
+          <input id="sLeak" type="range" min="2" max="15" step="0.5" value="6">
+          <div class="slider-hint">Stale quotations, unranked rep follow-ups, and silent discount drift.</div>
+        </div>
+      </div>
+      <div>
+        <div class="out-grid">
+          <div class="out green">
+            <div class="out-l">Recoverable 12-Mo Pipeline</div>
+            <div class="out-v" id="vRec">SAR 10.8M</div>
+          </div>
+          <div class="out">
+            <div class="out-l">Lapsed Win-Back Target</div>
+            <div class="out-v" id="vWin">SAR 6.3M</div>
+          </div>
+          <div class="out">
+            <div class="out-l">Quote Velocity Recovery</div>
+            <div class="out-v" id="vQuo">SAR 4.5M</div>
+          </div>
+          <div class="out green">
+            <div class="out-l">Leadership Hours Saved / Mo</div>
+            <div class="out-v" id="vHrs">68 hrs</div>
+          </div>
+        </div>
+        <div class="ch"><canvas id="cRoi"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>30 / 60 / 90-Day Concrete Deliverable Blueprint</h2>
+        <div class="panel-sub">Working software and commercial governance shipped every 30 days, not slide decks.</div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-t="d30">Days 1 to 30: Audit &amp; Win-Back Radar</button>
+      <button class="tab" data-t="d60">Days 31 to 60: Role-Based Executive Portal</button>
+      <button class="tab" data-t="d90">Days 61 to 90: Predictive Layer &amp; Scale</button>
+    </div>
+    <div class="phase-box" id="phaseBox"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Why Leaders Pick an Embedded Sprint Over Traditional Options</h2>
+      </div>
+    </div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>External Consulting Firm</th>
+            <th>Standard Q1 Hiring Cycle</th>
+            <th class="hi">90-Day Embedded Builder Sprint</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Time to Start</td><td>4 to 8 weeks scoping</td><td>3 to 5 months recruitment</td><td class="hi">January 1 in Riyadh (Immediate)</td></tr>
+          <tr><td>Primary Output</td><td>Static PowerPoint recommendations</td><td>Learning curve before delivery</td><td class="hi">Live Python/BI executive software in 30 days</td></tr>
+          <tr><td>Downside Risk</td><td>High fixed fee (SAR 250K+)</td><td>Permanent headcount lock-in</td><td class="hi">90-day proof window, convert full-time on results</td></tr>
+          <tr><td>Software License Cost</td><td>Often pushes paid SaaS add-ons</td><td>Depends on IT backlog</td><td class="hi">Zero incremental BI license overhead</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="cta-bar">
+    <div>
+      <h3>Inspect the Working System Before We Even Talk</h3>
+      <p>Click below to explore the sanitized live executive platform I built (complete with role-based PIN logins, SE performance scorecards, lapsed-account win-back, and predictive Monte Carlo stress tests).</p>
+    </div>
+    <div class="cta-btns">
+      <a class="b-pri" href="./index.html">Open Live Platform Demo &rarr;</a>
+      <a class="b-sec" href="mailto:daeeabdulhaseeb@gmail.com?subject=90-Day%20Commercial%20Intelligence%20Sprint%20(Riyadh)">Email Abdul</a>
+      <a class="b-sec" href="https://wa.me/966566004657" target="_blank">WhatsApp</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+const PRESETS = {
+  dist: { rev: 180, dorm: 14, leak: 6.0 },
+  ind:  { rev: 320, dorm: 11, leak: 5.0 },
+  saas: { rev: 60,  dorm: 18, leak: 8.5 }
+};
+
+const PHASES = {
+  d30: [
+    { h: 'ERP & CRM Data Hygiene', p: 'Ingest ERP/CRM invoices, backlog, AR aging, and quotation logs into a clean single truth table with zero IT bottleneck.' },
+    { h: 'Lapsed-Account Win-Back List', p: 'Automatically isolate silent/dormant B2B buyers and push prioritized call lists directly to regional managers.' },
+    { h: 'Executive Weekly Pulse', p: 'Eliminate manual Sunday Excel compilation with a clean automated CEO/EVP commercial snapshot.' }
+  ],
+  d60: [
+    { h: 'Role-Based Executive Web Portal', p: 'Ship live browser dashboards with separate logins for CEO/EVP, Regional Managers, and Sales Engineers (zero license cost).' },
+    { h: 'Rep Performance & Ranking Scorecard', p: 'Rank conversion, quote velocity, margin discipline, and follow-up compliance fairly across territories.' },
+    { h: 'B2B & B2C Channel Visibility', p: 'Combine sell-in, sell-through, dealer inventory, and project pipeline tracking into one operational cadence.' }
+  ],
+  d90: [
+    { h: 'Predictive Win-Rate & Churn Layer', p: 'Deploy win-probability scoring, award forecasting, and early churn triggers directly on historical quotation/order patterns.' },
+    { h: 'Pricing & Stress-Test Simulator', p: 'Give leadership interactive levers to model rebate shifts, credit holds, and territory quota reallocation before committing.' },
+    { h: 'Clean Handover or Full-Time Scale', p: 'Document pipelines cleanly for internal ownership, or transition directly into a permanent Commercial Excellence / BI / Chief of Staff seat.' }
+  ]
+};
+
+let roiChart;
+
+function fmtM(m) {
+  return m >= 1 ? 'SAR ' + m.toFixed(1) + 'M' : 'SAR ' + Math.round(m * 1000) + 'K';
+}
+
+function updateCalc() {
+  const rev = parseFloat(document.getElementById('sRev').value);
+  const dorm = parseFloat(document.getElementById('sDorm').value);
+  const leak = parseFloat(document.getElementById('sLeak').value);
+
+  document.getElementById('oRev').textContent = 'SAR ' + rev + 'M';
+  document.getElementById('oDorm').textContent = dorm + '%';
+  document.getElementById('oLeak').textContent = leak.toFixed(1) + '%';
+
+  // Conservative recovery assumptions: 25% of dormant pool recovered, 40% of quote leakage captured
+  const winBackM = rev * (dorm / 100) * 0.25;
+  const quoteRecM = rev * (leak / 100) * 0.42;
+  const totalRecM = winBackM + quoteRecM;
+  const hrsSaved = Math.round(32 + (rev / 10) * 2.0);
+
+  document.getElementById('vRec').textContent = fmtM(totalRecM);
+  document.getElementById('vWin').textContent = fmtM(winBackM);
+  document.getElementById('vQuo').textContent = fmtM(quoteRecM);
+  document.getElementById('vHrs').textContent = hrsSaved + ' hrs';
+
+  if (roiChart) {
+    roiChart.data.datasets[0].data = [
+      Number((totalRecM * 0.15).toFixed(2)),
+      Number((totalRecM * 0.42).toFixed(2)),
+      Number((totalRecM * 0.75).toFixed(2)),
+      Number(totalRecM.toFixed(2))
+    ];
+    roiChart.update('none');
+  }
+}
+
+function renderPhase(key) {
+  document.getElementById('phaseBox').innerHTML = PHASES[key].map(x =>
+    `<div class="p-card"><h3>${x.h}</h3><p>${x.p}</p></div>`
+  ).join('');
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  roiChart = new Chart(document.getElementById('cRoi'), {
+    type: 'bar',
+    data: {
+      labels: ['Day 30', 'Day 60', 'Day 90', '12-Mo Run-Rate'],
+      datasets: [{ label: 'Cumulative Pipeline Unlocked (SAR M)', data: [], backgroundColor: ['#93c5fd','#3b82f6','#1d4ed8','#15803d'], borderRadius: 6 }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } } }
+  });
+
+  ['sRev','sDorm','sLeak'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => {
+      document.querySelectorAll('.preset').forEach(b => b.classList.remove('active'));
+      updateCalc();
+    });
+  });
+
+  document.querySelectorAll('.preset').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.preset').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const p = PRESETS[btn.dataset.p];
+      document.getElementById('sRev').value = p.rev;
+      document.getElementById('sDorm').value = p.dorm;
+      document.getElementById('sLeak').value = p.leak;
+      updateCalc();
+    });
+  });
+
+  document.querySelectorAll('.tab').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      renderPhase(t.dataset.t);
+    });
+  });
+
+  updateCalc();
+  renderPhase('d30');
+});
+</script>
+</body>
+</html>
