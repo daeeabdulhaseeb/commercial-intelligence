@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KSA HVAC &amp; MEP Mega-Project Pipeline &amp; Consultant Win-Rate Engine | Mohammed Abdul Haseeb</title>
+<script src="vendor/chart.umd.min.js"></script>
+<style>
+:root{
+  --ink:#0f172a; --soft:#475569; --line:#e2e8f0; --paper:#ffffff; --bg:#f8fafc;
+  --blue:#1d4ed8; --indigo:#4338ca; --emerald:#047857; --amber:#b45309; --red:#b91c1c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 64px}
+.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.nav a{text-decoration:none;font-size:13px;font-weight:600;color:var(--blue)}
+.hdr{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;border-radius:16px;padding:26px 28px;margin-bottom:20px}
+.hdr .eyebrow{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#93c5fd;margin-bottom:6px}
+.hdr h1{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.hdr p{font-size:13.5px;color:#dbeafe;max-width:820px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpi .k{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+.kpi .v{font-size:24px;font-weight:800;margin-top:4px;color:var(--ink)}
+.kpi .d{font-size:12px;color:var(--blue);font-weight:600;margin-top:2px}
+.grid{display:grid;grid-template-columns:360px 1fr;gap:18px;align-items:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+.card h2{font-size:16px;font-weight:750;margin-bottom:14px}
+.ctrl{margin-bottom:14px}
+.ctrl-top{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:5px}
+.ctrl-top span:last-child{color:var(--blue);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chart-wrap{height:240px;position:relative}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);background:var(--bg)}
+.tag{font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px;display:inline-block}
+.t-ok{background:#ecfdf5;color:#047857}
+.t-warn{background:#fffbeb;color:#b45309}
+.t-bad{background:#fef2f2;color:#b91c1c}
+.note{font-size:12px;color:var(--soft);background:#f1f5f9;padding:12px 14px;border-radius:10px;margin-top:10px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.charts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <a href="hire.html">&larr; Back to Mohammed Abdul Haseeb Executive Hub</a>
+    <a href="https://wa.me/966566004657" target="_blank">Book 15-Min Riyadh Walkthrough (+966 56 600 4657) &rarr;</a>
+  </div>
+
+  <div class="hdr">
+    <div class="eyebrow">Interactive Decision Engine · Built by Mohammed Abdul Haseeb (BA Leader, SAR 650M KSA B2B HVAC Projects + SAR 7-8B Annual Quotations)</div>
+    <h1>KSA HVAC &amp; MEP Mega-Project Pipeline, Consultant Spec &amp; Win-Rate Engine</h1>
+    <p>Model how mapping MEP consultants early, tightening quotation turnaround SLAs, recovering lost/stalled bids, and reactivating dormant contractors compounds into awarded backlog and invoiced B2B revenue across Saudi Arabia.</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="k">Projected Awarded Revenue</div><div class="v" id="kAward">SAR 294M</div><div class="d" id="kLift">+SAR 54M incremental</div></div>
+    <div class="kpi"><div class="k">Spec-In Conversion Lift</div><div class="v" id="kSpec">SAR 36.0M</div><div class="d">From early consultant coverage</div></div>
+    <div class="kpi"><div class="k">Dormant Contractor Win-Back</div><div class="v" id="kDorm">SAR 18.0M</div><div class="d">Automated CVM reactivation</div></div>
+    <div class="kpi"><div class="k">6-Month Backlog Visibility</div><div class="v" id="kBack">94%</div><div class="d">SAP + Python + Power BI engine</div></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>B2B Project &amp; Pipeline Levers</h2>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Annual Quoted Pipeline (SAR Millions)</span><span id="vPipe">SAR 2,400M</span></div>
+        <input type="range" id="sPipe" min="300" max="8000" step="100" value="2400">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Baseline Quote-to-Order Hit Rate (%)</span><span id="vHit">10.0%</span></div>
+        <input type="range" id="sHit" min="5" max="25" step="0.5" value="10">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Hit-Rate Lift via Spec-In &amp; SLA Tracking (+%)</span><span id="vLift">+1.5%</span></div>
+        <input type="range" id="sLift" min="0.5" max="5.0" step="0.25" value="1.5">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Dormant / Inactive Contractors in ERP</span><span id="vDorm">600 accounts</span></div>
+        <input type="range" id="sDorm" min="100" max="2500" step="50" value="600">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Avg Annual Order per Reactivated Contractor (SAR K)</span><span id="vAov">SAR 450K</span></div>
+        <input type="range" id="sAov" min="100" max="1500" step="50" value="450">
+      </div>
+      <div class="note">
+        <strong>Real KSA Track Record:</strong> Directly modeled on live Riyadh execution across <strong>471 MEP consultants</strong>, <strong>2,500 contractor accounts</strong>, and <strong>SAR 7-8B annual HVAC/VRF/Chiller quotations</strong> that unlocked <strong>8 mega-projects (SAR 100M+ quoted)</strong> and <strong>SAR 20M in direct new &amp; reactivated B2B revenue</strong>.
+      </div>
+    </div>
+
+    <div>
+      <div class="charts">
+        <div class="card">
+          <h2>B2B Conversion Waterfall (SAR M)</h2>
+          <div class="chart-wrap"><canvas id="wfChart"></canvas></div>
+        </div>
+        <div class="card">
+          <h2>Regional Pipeline Mix (KSA)</h2>
+          <div class="chart-wrap"><canvas id="regChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>KSA Mega-Project &amp; Consultant Coverage Matrix (Sample EVP Review View)</h2>
+        <table>
+          <thead>
+            <tr><th>Segment / Region</th><th>Quoted (SAR M)</th><th>Spec-In %</th><th>Quote Aging &gt;45d</th><th>Action Trigger</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Central / Riyadh Giga &amp; Commercial</strong></td><td>1,180M</td><td>44%</td><td>14%</td><td><span class="tag t-ok">High Win Prob · Lock Pricing</span></td></tr>
+            <tr><td><strong>Western / Jeddah Hospitality &amp; VRF</strong></td><td>640M</td><td>31%</td><td>27%</td><td><span class="tag t-warn">Stalled · Consultant Follow-Up</span></td></tr>
+            <tr><td><strong>Eastern / Dammam Industrial &amp; Chiller</strong></td><td>420M</td><td>38%</td><td>19%</td><td><span class="tag t-ok">Healthy · Expand Contractor Base</span></td></tr>
+            <tr><td><strong>Dormant Mid-Tier Contractors (CVM)</strong></td><td>160M</td><td>12%</td><td>46%</td><td><span class="tag t-bad">Leakage · Reactivation Sprint</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let wfChart, regChart;
+function update(){
+  const pipe = +document.getElementById('sPipe').value;
+  const hit = +document.getElementById('sHit').value;
+  const lift = +document.getElementById('sLift').value;
+  const dorm = +document.getElementById('sDorm').value;
+  const aov = +document.getElementById('sAov').value;
+
+  document.getElementById('vPipe').textContent = `SAR ${pipe.toLocaleString()}M`;
+  document.getElementById('vHit').textContent = `${hit.toFixed(1)}%`;
+  document.getElementById('vLift').textContent = `+${lift.toFixed(2)}%`;
+  document.getElementById('vDorm').textContent = `${dorm.toLocaleString()} accounts`;
+  document.getElementById('vAov').textContent = `SAR ${aov.toLocaleString()}K`;
+
+  const base = pipe * (hit / 100);
+  const specUp = pipe * (lift / 100);
+  const dormUp = (dorm * 0.065 * aov) / 1000;
+  const tot = base + specUp + dormUp;
+
+  document.getElementById('kAward').textContent = `SAR ${tot.toFixed(1)}M`;
+  document.getElementById('kLift').textContent = `+SAR ${(specUp + dormUp).toFixed(1)}M incremental`;
+  document.getElementById('kSpec').textContent = `SAR ${specUp.toFixed(1)}M`;
+  document.getElementById('kDorm').textContent = `SAR ${dormUp.toFixed(1)}M`;
+
+  const wfData = [+base.toFixed(1), +specUp.toFixed(1), +dormUp.toFixed(1), +tot.toFixed(1)];
+  const regData = [+(tot*0.48).toFixed(1), +(tot*0.28).toFixed(1), +(tot*0.18).toFixed(1), +(tot*0.06).toFixed(1)];
+
+  if (!wfChart) {
+    wfChart = new Chart(document.getElementById('wfChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Base Awarded', 'Spec-In Lift', 'CVM Win-Back', 'Total Awarded'],
+        datasets: [{ data: wfData, backgroundColor: ['#64748b','#1d4ed8','#047857','#0f172a'], borderRadius: 6 }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+    });
+    regChart = new Chart(document.getElementById('regChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Central (Riyadh)', 'Western (Jeddah)', 'Eastern (Dammam)', 'North / South'],
+        datasets: [{ data: regData, backgroundColor: ['#1d4ed8','#0f766e','#d97706','#6366f1'] }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } } }
+    });
+  } else {
+    wfChart.data.datasets[0].data = wfData;
+    wfChart.update();
+    regChart.data.datasets[0].data = regData;
+    regChart.update();
+  }
+}
+['sPipe','sHit','sLift','sDorm','sAov'].forEach(id => document.getElementById(id).addEventListener('input', update));
+update();
+</script>
+</body>
+</html>
