@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KSA Retail &amp; Distribution PSI, Weeks-of-Cover &amp; Promo ROI Engine | Mohammed Abdul Haseeb</title>
+<script src="vendor/chart.umd.min.js"></script>
+<style>
+:root{
+  --ink:#0f172a; --soft:#475569; --line:#e2e8f0; --paper:#ffffff; --bg:#f8fafc;
+  --emerald:#047857; --blue:#1d4ed8; --amber:#b45309; --red:#b91c1c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 64px}
+.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.nav a{text-decoration:none;font-size:13px;font-weight:600;color:var(--blue)}
+.hdr{background:linear-gradient(135deg,#064e3b,#0f766e);color:#fff;border-radius:16px;padding:26px 28px;margin-bottom:20px}
+.hdr .eyebrow{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#6ee7b7;margin-bottom:6px}
+.hdr h1{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.hdr p{font-size:13.5px;color:#d1fae5;max-width:800px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpi .k{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+.kpi .v{font-size:24px;font-weight:800;margin-top:4px;color:var(--ink)}
+.kpi .d{font-size:12px;color:var(--emerald);font-weight:600;margin-top:2px}
+.grid{display:grid;grid-template-columns:360px 1fr;gap:18px;align-items:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+.card h2{font-size:16px;font-weight:750;margin-bottom:14px}
+.ctrl{margin-bottom:14px}
+.ctrl-top{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:5px}
+.ctrl-top span:last-child{color:var(--emerald);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--emerald)}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chart-wrap{height:240px;position:relative}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);background:var(--bg)}
+.tag{font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px;display:inline-block}
+.t-ok{background:#ecfdf5;color:#047857}
+.t-warn{background:#fffbeb;color:#b45309}
+.t-bad{background:#fef2f2;color:#b91c1c}
+.note{font-size:12px;color:var(--soft);background:#f1f5f9;padding:12px 14px;border-radius:10px;margin-top:10px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.charts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <a href="hire.html">&larr; Back to Mohammed Abdul Haseeb Executive Hub</a>
+    <a href="https://wa.me/966566004657" target="_blank">Book 15-Min Riyadh Walkthrough (+966 56 600 4657) &rarr;</a>
+  </div>
+
+  <div class="hdr">
+    <div class="eyebrow">Interactive Decision Engine · Built by Mohammed Abdul Haseeb (BA Leader, SAR 1.2B KSA B2C + B2B Distribution)</div>
+    <h1>KSA Retail, E-Commerce &amp; Distribution PSI, WOC &amp; Promo ROI Engine</h1>
+    <p>Model how tightening Weeks-of-Cover (WOC / DOI), eliminating stockout loss on fast-moving SKUs, and cutting value-destroying promotions unlocks working capital and net margin across Saudi retail, e-commerce, and modern trade channels.</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="k">Working Capital Freed</div><div class="v" id="kCash">SAR 24.6M</div><div class="d" id="kWoc">Rebalanced to 6.5 WOC</div></div>
+    <div class="kpi"><div class="k">Stockout Sales Recovered</div><div class="v" id="kOos">SAR 14.4M</div><div class="d">From top-20% SKU replenishment</div></div>
+    <div class="kpi"><div class="k">Promo Margin Saved</div><div class="v" id="kPromo">SAR 6.2M</div><div class="d">Cutting negative-ROI discounts</div></div>
+    <div class="kpi"><div class="k">Total Annual Cash + P&amp;L Lift</div><div class="v" id="kTot">SAR 45.2M</div><div class="d">Live SQL / Power BI PSI cadence</div></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Channel &amp; Inventory Levers</h2>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Annual Retail / B2C Sell-Out (SAR M)</span><span id="vSales">SAR 400M</span></div>
+        <input type="range" id="sSales" min="50" max="1500" step="25" value="400">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Current Avg Weeks of Cover (WOC)</span><span id="vWoc">11.5 wks</span></div>
+        <input type="range" id="sWoc" min="5" max="22" step="0.5" value="11.5">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Fast-Mover Stockout Rate (%)</span><span id="vOos">6.0%</span></div>
+        <input type="range" id="sOos" min="1" max="15" step="0.5" value="6.0">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Annual Promo / Trade Spend (% of Sales)</span><span id="vSpend">8.0%</span></div>
+        <input type="range" id="sSpend" min="2" max="18" step="0.5" value="8.0">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Negative-ROI Promo Waste Cut (%)</span><span id="vCut">20%</span></div>
+        <input type="range" id="sCut" min="5" max="40" step="5" value="20">
+      </div>
+      <div class="note">
+        <strong>Operator Proof:</strong> Built from live KSA retail execution tracking SAR 640M B2C sell-in / sell-through / sell-out across modern trade and e-commerce channels, weekly S&amp;OP replenishment, competitor price indexing, and promo ROI in Power BI, SQL, and Python.
+      </div>
+    </div>
+
+    <div>
+      <div class="charts">
+        <div class="card">
+          <h2>PSI Balance: Sell-In vs Sell-Out (SAR M / Qtr)</h2>
+          <div class="chart-wrap"><canvas id="psiChart"></canvas></div>
+        </div>
+        <div class="card">
+          <h2>Value Unlocked Breakdown (SAR M)</h2>
+          <div class="chart-wrap"><canvas id="valChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>KSA Channel WOC &amp; Promo Action Matrix (Sample Weekly S&amp;OP View)</h2>
+        <table>
+          <thead>
+            <tr><th>Channel / Cluster</th><th>Sell-Thru %</th><th>WOC (DOI)</th><th>Promo ROI</th><th>Automated S&amp;OP Action</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Modern Trade (Riyadh)</strong></td><td>84%</td><td>5.2 wks</td><td>2.6x</td><td><span class="tag t-ok">Protect Stock · Expedite Replenish</span></td></tr>
+            <tr><td><strong>E-Commerce / Marketplace</strong></td><td>79%</td><td>6.8 wks</td><td>3.1x</td><td><span class="tag t-ok">Scale Bundles · Push High-Margin Mix</span></td></tr>
+            <tr><td><strong>Western Region Dealers</strong></td><td>58%</td><td>12.4 wks</td><td>1.1x</td><td><span class="tag t-warn">Pause Sell-In · Targeted Pull Promo</span></td></tr>
+            <tr><td><strong>Eastern Province Tail SKUs</strong></td><td>41%</td><td>16.8 wks</td><td>0.7x</td><td><span class="tag t-bad">Cut Discount · Reallocate Stock</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let psiChart, valChart;
+function update(){
+  const sales = +document.getElementById('sSales').value;
+  const woc = +document.getElementById('sWoc').value;
+  const oos = +document.getElementById('sOos').value;
+  const spend = +document.getElementById('sSpend').value;
+  const cut = +document.getElementById('sCut').value;
+
+  document.getElementById('vSales').textContent = `SAR ${sales}M`;
+  document.getElementById('vWoc').textContent = `${woc.toFixed(1)} wks`;
+  document.getElementById('vOos').textContent = `${oos.toFixed(1)}%`;
+  document.getElementById('vSpend').textContent = `${spend.toFixed(1)}%`;
+  document.getElementById('vCut').textContent = `${cut}%`;
+
+  const cogsWeekly = (sales * 0.72) / 52;
+  const cashFreed = Math.max(0, (woc - 6.5) * cogsWeekly);
+  const oosRec = sales * (oos / 100) * 0.6;
+  const promoSaved = sales * (spend / 100) * (cut / 100);
+  const total = cashFreed + oosRec + promoSaved;
+
+  document.getElementById('kCash').textContent = `SAR ${cashFreed.toFixed(1)}M`;
+  document.getElementById('kOos').textContent = `SAR ${oosRec.toFixed(1)}M`;
+  document.getElementById('kPromo').textContent = `SAR ${promoSaved.toFixed(1)}M`;
+  document.getElementById('kTot').textContent = `SAR ${total.toFixed(1)}M`;
+
+  const q = sales / 4;
+  const sellIn = [q*1.08, q*1.12, q*0.95, q*0.98].map(x => +x.toFixed(1));
+  const sellOut = [q*0.94, q*1.02, q*1.05, q*1.10].map(x => +x.toFixed(1));
+  const vals = [+cashFreed.toFixed(1), +oosRec.toFixed(1), +promoSaved.toFixed(1)];
+
+  if (!psiChart) {
+    psiChart = new Chart(document.getElementById('psiChart'), {
+      type: 'line',
+      data: {
+        labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+        datasets: [
+          { label: 'Sell-In', data: sellIn, borderColor: '#1d4ed8', backgroundColor: 'rgba(29,78,216,.1)', tension: .3, fill: true },
+          { label: 'Sell-Out', data: sellOut, borderColor: '#047857', backgroundColor: 'rgba(4,120,87,.1)', tension: .3, fill: true }
+        ]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+    });
+    valChart = new Chart(document.getElementById('valChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Working Cap Freed', 'Stockout Recovered', 'Promo Waste Cut'],
+        datasets: [{ data: vals, backgroundColor: ['#047857','#1d4ed8','#d97706'], borderRadius: 6 }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+    });
+  } else {
+    psiChart.data.datasets[0].data = sellIn;
+    psiChart.data.datasets[1].data = sellOut;
+    psiChart.update();
+    valChart.data.datasets[0].data = vals;
+    valChart.update();
+  }
+}
+['sSales','sWoc','sOos','sSpend','sCut'].forEach(id => document.getElementById(id).addEventListener('input', update));
+update();
+</script>
+</body>
+</html>
