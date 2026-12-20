@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammed Abdul Haseeb | Commercial Intelligence, BI & Operations Leader (KSA)</title>
+<style>
+:root{
+  --ink:#0f172a; --ink-soft:#475569; --ink-faint:#94a3b8;
+  --line:#e2e8f0; --paper:#ffffff; --canvas:#f8fafc;
+  --blue:#1d4ed8; --blue-soft:#eff6ff;
+  --emerald:#047857; --emerald-soft:#ecfdf5;
+  --amber:#b45309; --amber-soft:#fffbeb;
+  --violet:#6d28d9; --violet-soft:#f5f3ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--canvas);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:36px 22px 72px}
+.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--emerald-soft);color:var(--emerald);font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid #a7f3d0}
+.dot{width:8px;height:8px;border-radius:50%;background:#10b981;display:inline-block}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:9px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);transition:all .15s}
+.btn:hover{border-color:#94a3b8;transform:translateY(-1px)}
+.btn-primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn-primary:hover{background:#1e293b}
+.btn-wa{background:#059669;color:#fff;border-color:#059669}
+.btn-wa:hover{background:#047857}
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:34px 32px;margin-bottom:24px;box-shadow:0 4px 20px rgba(15,23,42,.04)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+h1{font-size:32px;font-weight:800;letter-spacing:-.025em;line-height:1.15;margin-bottom:12px}
+.lead{font-size:15.5px;color:var(--ink-soft);max-width:780px;margin-bottom:24px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{background:var(--canvas);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpi .val{font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.kpi .lbl{font-size:12px;color:var(--ink-soft);margin-top:4px;line-height:1.35}
+.section{margin-top:28px}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+h2{font-size:20px;font-weight:750;letter-spacing:-.015em}
+.sub{font-size:13px;color:var(--ink-soft)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--canvas);font-size:13px;font-weight:600;color:var(--ink-soft);cursor:pointer;transition:all .15s}
+.tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.phase{background:var(--canvas);border:1px solid var(--line);border-radius:12px;padding:16px}
+.phase-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin-bottom:6px}
+.phase h3{font-size:15px;font-weight:700;margin-bottom:8px}
+.phase ul{padding-left:16px;font-size:13px;color:var(--ink-soft)}
+.phase li{margin-bottom:5px}
+.sim-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center}
+.slider-row{margin-bottom:16px}
+.slider-top{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px}
+.slider-top span:last-child{color:var(--blue);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer}
+.roi-box{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%);color:#fff;border-radius:14px;padding:22px}
+.roi-box .eyebrow{color:#93c5fd;margin-bottom:6px}
+.roi-big{font-size:36px;font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+.roi-breakdown{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;border-top:1px solid rgba(255,255,255,.15);padding-top:12px}
+.roi-breakdown strong{display:block;font-size:15px;color:#fff;margin-top:2px}
+.demo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.demo-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;gap:10px;transition:all .15s}
+.demo-card:hover{border-color:var(--blue);box-shadow:0 8px 24px rgba(29,78,216,.08);transform:translateY(-2px)}
+.pill{display:inline-block;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:.04em;width:fit-content}
+.p-blue{background:var(--blue-soft);color:var(--blue)}
+.p-green{background:var(--emerald-soft);color:var(--emerald)}
+.p-amber{background:var(--amber-soft);color:var(--amber)}
+.p-violet{background:var(--violet-soft);color:var(--violet)}
+.demo-card h3{font-size:15.5px;font-weight:700}
+.demo-card p{font-size:12.5px;color:var(--ink-soft)}
+.demo-link{font-size:12.5px;font-weight:700;color:var(--blue)}
+.creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.cred{font-size:12px;font-weight:600;padding:6px 10px;background:var(--canvas);border:1px solid var(--line);border-radius:8px;color:var(--ink-soft)}
+.footer{text-align:center;margin-top:44px;font-size:12px;color:var(--ink-faint)}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}.plan-grid,.sim-grid,.demo-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="badge"><span class="dot"></span> Based in Riyadh, KSA · Available Immediately · Open to Riyadh, Jeddah &amp; Eastern Province</div>
+    <div class="cta-row">
+      <a class="btn btn-wa" href="https://wa.me/966566004657?text=Hi%20Mohammed%2C%20saw%20your%20Commercial%20Intelligence%20briefing%20page%20and%20would%20like%20to%20connect.">WhatsApp +966 56 600 4657</a>
+      <a class="btn" href="mailto:daeeabdulhaseeb@gmail.com?subject=Commercial%20Intelligence%20%2F%20Operations%20Role%20in%20KSA">Email</a>
+      <a class="btn btn-primary" href="https://www.linkedin.com/in/daeeabdul" target="_blank">LinkedIn Profile</a>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">Executive Briefing · 60-Second Operator Profile</div>
+    <h1>Mohammed Abdul Haseeb, PMP</h1>
+    <p class="lead">Commercial Strategy, Business Intelligence &amp; Operations Leader with 8 years combining KSA enterprise scale (SAR 1.2B listed electronics &amp; HVAC business in Riyadh) with startup founder execution (Co-Founder &amp; COO scaling 4 automotive verticals across 50+ commercial partners). I turn raw ERP/CRM data into live decision engines that recover revenue and tighten execution.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="val">SAR 1.2B</div><div class="lbl">B2B (650M) + B2C (640M) KSA business tracked across 7 teams (+20% YoY)</div></div>
+      <div class="kpi"><div class="val">SAR 20M</div><div class="lbl">Direct new &amp; reactivated B2B revenue unlocked via CVM &amp; pipeline engines</div></div>
+      <div class="kpi"><div class="val">~14% / 8.5M</div><div class="lbl">Reporting variance eliminated via automated SQL &amp; Python validation</div></div>
+      <div class="kpi"><div class="val">50+ / 90%</div><div class="lbl">B2B dealer partners scaled as Co-Founder &amp; COO at 90% retention</div></div>
+    </div>
+    <div class="creds">
+      <span class="cred">B.Tech EEE, NIT Warangal</span>
+      <span class="cred">PMP Certified</span>
+      <span class="cred">Lean Six Sigma Green Belt</span>
+      <span class="cred">ISO 9001:2015 Lead Auditor</span>
+      <span class="cred">SQL · Python · Power BI (DAX) · SAP Fiori/C4C · Advanced Excel</span>
+      <span class="cred">Saudi Driving License</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2>1. Interactive 90-Day Execution Blueprint</h2>
+      <div class="sub">Select your business model to see what I ship in the first 90 days.</div>
+    </div>
+    <div class="panel">
+      <div class="tabs" id="sectorTabs">
+        <button class="tab active" data-sector="b2b">B2B Industrial / HVAC / MEP</button>
+        <button class="tab" data-sector="retail">Retail / E-Commerce / Distribution</button>
+        <button class="tab" data-sector="auto">Automotive / Fleet / Mobility</button>
+        <button class="tab" data-sector="tech">Tech / Fintech / Marketplace</button>
+      </div>
+      <div class="plan-grid" id="planGrid"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2>2. Live Commercial Value-Recovery Simulator</h2>
+      <div class="sub">Estimate Year-1 commercial upside from fixing reporting leakage, dormant accounts, and slow-moving stock.</div>
+    </div>
+    <div class="panel">
+      <div class="sim-grid">
+        <div>
+          <div class="slider-row">
+            <div class="slider-top"><span>Annual Commercial Revenue (SAR Millions)</span><span id="revVal">SAR 350M</span></div>
+            <input type="range" id="revSlider" min="50" max="1500" step="25" value="350">
+          </div>
+          <div class="slider-row">
+            <div class="slider-top"><span>Lost-Quote / Leakage Recovery Target (%)</span><span id="leakVal">2.0%</span></div>
+            <input type="range" id="leakSlider" min="0.5" max="5.0" step="0.25" value="2.0">
+          </div>
+          <div class="slider-row">
+            <div class="slider-top"><span>Dormant / Under-Penetrated Accounts in CRM</span><span id="accVal">800 accounts</span></div>
+            <input type="range" id="accSlider" min="100" max="3000" step="50" value="800">
+          </div>
+          <div class="slider-row">
+            <div class="slider-top"><span>Avg Annual Order Value per Reactivated Account (SAR K)</span><span id="aovVal">SAR 180K</span></div>
+            <input type="range" id="aovSlider" min="30" max="500" step="10" value="180">
+          </div>
+        </div>
+        <div class="roi-box">
+          <div class="eyebrow">Modeled Year-1 Commercial Upside</div>
+          <div class="roi-big" id="totalUpside">SAR 14.2M</div>
+          <div class="roi-breakdown">
+            <div>Pipeline &amp; Pricing Recovery<strong id="pipeUp">SAR 7.0M</strong></div>
+            <div>Dormant CVM Reactivation (5%)<strong id="cvmUp">SAR 7.2M</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2>3. Live Interactive Dashboards (Click to Inspect My Actual Work)</h2>
+      <div class="sub">Anonymized live web apps built in Python, SQL, Power BI logic, and HTML/JS.</div>
+    </div>
+    <div class="demo-grid">
+      <a class="demo-card" href="asap.html">
+        <div>
+          <span class="pill p-blue">B2B Commercial BI</span>
+          <h3 style="margin-top:8px">ASAP Sales Intelligence Engine</h3>
+          <p style="margin-top:6px">1,457 accounts across 7 regional teams: YoY invoicing, awarded backlog, quotation funnel, and customer value segmentation.</p>
+        </div>
+        <div class="demo-link">Open Live App &rarr;</div>
+      </a>
+      <a class="demo-card" href="automotive-ksa.html">
+        <div>
+          <span class="pill p-amber">Automotive &amp; Fleet</span>
+          <h3 style="margin-top:8px">KSA Automotive &amp; Dealer Simulator</h3>
+          <p style="margin-top:6px">Aftersales, accessories attach-rate, dealer SLA leaderboard, cash vs. credit margin impact, and WhatsApp AI lead-loss calculator.</p>
+        </div>
+        <div class="demo-link">Open Live App &rarr;</div>
+      </a>
+      <a class="demo-card" href="b2c_channel.html">
+        <div>
+          <span class="pill p-green">Retail &amp; PSI</span>
+          <h3 style="margin-top:8px">B2C Channel, PSI &amp; Sell-Through</h3>
+          <p style="margin-top:6px">Sell-in vs. sell-through vs. sell-out tracking, weeks-of-cover stock alerts, pricing discipline, and promo ROI.</p>
+        </div>
+        <div class="demo-link">Open Live App &rarr;</div>
+      </a>
+      <a class="demo-card" href="predictive.html">
+        <div>
+          <span class="pill p-violet">Predictive ML</span>
+          <h3 style="margin-top:8px">Win-Probability &amp; Churn Forecast</h3>
+          <p style="margin-top:6px">Backtested 6-month revenue forecast, quote win-probability scoring, and early-warning account churn detection.</p>
+        </div>
+        <div class="demo-link">Open Live App &rarr;</div>
+      </a>
+      <a class="demo-card" href="sellin_advisor.html">
+        <div>
+          <span class="pill p-green">Supply &amp; S&amp;OP</span>
+          <h3 style="margin-top:8px">Sell-Thru &amp; Sell-In Advisor</h3>
+          <p style="margin-top:6px">Replenishment planning, SKU mix optimization, and weeks-of-cover inventory rebalancing across KSA channels.</p>
+        </div>
+        <div class="demo-link">Open Live App &rarr;</div>
+      </a>
+      <a class="demo-card" href="index.html">
+        <div>
+          <span class="pill p-blue">Full Suite</span>
+          <h3 style="margin-top:8px">All 12 Commercial BI Tools</h3>
+          <p style="margin-top:6px">Browse the full portfolio including AR Collections, Market Coverage, Showroom P&amp;L, Site Selection, and 90-Day Sprint.</p>
+        </div>
+        <div class="demo-link">View Full Suite &rarr;</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="footer">Mohammed Abdul Haseeb · Riyadh, Saudi Arabia · +966 56 600 4657 · daeeabdulhaseeb@gmail.com</div>
+</div>
+
+<script>
+const PLANS = {
+  b2b: [
+    { tag: 'Days 1 - 30', title: 'Data Cleanse & Pipeline Truth', items: ['Audit ERP/CRM quotation & invoicing tables; eliminate manual spreadsheet reconciliation errors', 'Stand up automated weekly executive pack (Power BI + SQL/Python) by region, branch & sales engineer', 'Map top 500 accounts & MEP consultants by quote-to-order conversion and aging'] },
+    { tag: 'Days 31 - 60', title: 'Lost-Quote & Dormant Recovery', items: ['Segment 1,000+ historical accounts into Active, At-Risk, and Dormant reactivation cohorts', 'Build contractor & consultant specification tracker to surface stalled mega-projects early', 'Run 3x/week commercial cadence with leadership focused on quote turnaround and margin leakage'] },
+    { tag: 'Days 61 - 90', title: 'Predictive Forecast & Scale', items: ['Deploy backtested 6-month pipeline & backlog forecast tied to procurement/S&OP', 'Automate exception alerts for stalled high-value quotes and credit/AR bottlenecks', 'Hand over self-serve leadership console with clear quarterly commercial KPIs'] }
+  ],
+  retail: [
+    { tag: 'Days 1 - 30', title: 'PSI & Channel Visibility', items: ['Unify sell-in, sell-through, and sell-out feeds across modern trade, dealers, and e-commerce', 'Launch automated Weeks-of-Cover (WOC / DOI) and stockout/overstock heatmaps by SKU & city', 'Audit cash vs. credit margin impact and competitor daily price indexing'] },
+    { tag: 'Days 31 - 60', title: 'Category Mix & Promo ROI', items: ['Build pre/post promo ROI analyzer to cut value-destroying discounts and reallocate trade spend', 'Identify slow-moving and aging SKUs with targeted liquidation & bundling actions', 'Establish weekly S&OP alignment between commercial, category, and supply chain teams'] },
+    { tag: 'Days 61 - 90', title: 'Margin & Share-of-Wallet Engine', items: ['Automate replenishment alerts and allocation recommendations across KSA regions', 'Deliver branch/store P&L visibility and share-of-wallet diagnostics by key retail partner', 'Institutionalize self-refreshing SQL/Python/Power BI dashboards for C-suite reviews'] }
+  ],
+  auto: [
+    { tag: 'Days 1 - 30', title: 'Category & Dealer Baseline', items: ['Map full funnel across service, maintenance, accessories/enhancement, and vehicle sales/marketplace', 'Audit lead response times, quote conversion, and dealer/workshop SLA leakage', 'Clean SKU catalog, supplier margin ladders, and parts/accessory inventory aging'] },
+    { tag: 'Days 31 - 60', title: 'Attach-Rate & Lead Recovery', items: ['Deploy lost-quote & abandoned-lead recovery workflows (incl. WhatsApp automation playbooks)', 'Launch daily competitor pricing & margin dashboards across core automotive categories', 'Introduce dealer/workshop scorecards tying incentives to retention, OTIF, and attach rate'] },
+    { tag: 'Days 61 - 90', title: 'Scale Share of Wallet', items: ['Roll out repeatable category expansion playbooks (bundles, fleets, corporate AMC contracts)', 'Automate retention cohort & repeat-visit triggers across the active vehicle base', 'Deliver real-time category P&L and cash-vs-credit margin governance to leadership'] }
+  ],
+  tech: [
+    { tag: 'Days 1 - 30', title: 'Single Source of Commercial Truth', items: ['Audit CRM funnel, merchant/account onboarding velocity, and unit economics in SQL/Python', 'Stand up automated weekly KPI operating rhythm for GTM, Ops, and Account Management', 'Pinpoint top conversion bottlenecks from lead to activation to repeat GMV/ARPU'] },
+    { tag: 'Days 31 - 60', title: 'RevOps & Account Expansion', items: ['Build merchant/account health scoring to trigger proactive upsell and churn-save plays', 'Optimize sales capacity, territory allocation, and SLA adherence across KSA cities', 'Partner with Product & Ops to automate manual reporting and recurring workflow friction'] },
+    { tag: 'Days 61 - 90', title: 'Scalable Growth Decision Engine', items: ['Deploy cohort-based forecasting and GTM payback dashboards for board/investor reviews', 'Standardize QBR playbooks for top strategic accounts backed by live performance data', 'Embed lean governance (PMP / LSSGB) so cross-functional initiatives ship on schedule'] }
+  ]
+};
+
+function renderPlan(key){
+  const g = document.getElementById('planGrid');
+  g.innerHTML = PLANS[key].map(p => `
+    <div class="phase">
+      <div class="phase-tag">${p.tag}</div>
+      <h3>${p.title}</h3>
+      <ul>${p.items.map(i => `<li>${i}</li>`).join('')}</ul>
+    </div>
+  `).join('');
+}
+
+document.querySelectorAll('#sectorTabs .tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#sectorTabs .tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderPlan(btn.dataset.sector);
+  });
+});
+renderPlan('b2b');
+
+function calcROI(){
+  const rev = +document.getElementById('revSlider').value;
+  const leak = +document.getElementById('leakSlider').value;
+  const acc = +document.getElementById('accSlider').value;
+  const aov = +document.getElementById('aovSlider').value;
+  document.getElementById('revVal').textContent = `SAR ${rev}M`;
+  document.getElementById('leakVal').textContent = `${leak.toFixed(2)}%`;
+  document.getElementById('accVal').textContent = `${acc.toLocaleString()} accounts`;
+  document.getElementById('aovVal').textContent = `SAR ${aov}K`;
+  const pipe = rev * (leak / 100);
+  const cvm = (acc * 0.05 * aov) / 1000;
+  const tot = pipe + cvm;
+  document.getElementById('pipeUp').textContent = `SAR ${pipe.toFixed(1)}M`;
+  document.getElementById('cvmUp').textContent = `SAR ${cvm.toFixed(1)}M`;
+  document.getElementById('totalUpside').textContent = `SAR ${tot.toFixed(1)}M`;
+}
+['revSlider','leakSlider','accSlider','aovSlider'].forEach(id => document.getElementById(id).addEventListener('input', calcROI));
+calcROI();
+</script>
+</body>
+</html>

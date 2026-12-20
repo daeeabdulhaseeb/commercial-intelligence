@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KSA Automotive Commercial &amp; Category Intelligence Simulator | Mohammed Abdul Haseeb</title>
+<script src="vendor/chart.umd.min.js"></script>
+<style>
+:root{
+  --ink:#0f172a; --soft:#475569; --faint:#94a3b8;
+  --line:#e2e8f0; --paper:#ffffff; --bg:#f8fafc;
+  --blue:#1d4ed8; --teal:#0f766e; --amber:#b45309; --red:#b91c1c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 64px}
+.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.nav a{text-decoration:none;font-size:13px;font-weight:600;color:var(--blue)}
+.hdr{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border-radius:16px;padding:26px 28px;margin-bottom:20px}
+.hdr .eyebrow{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#38bdf8;margin-bottom:6px}
+.hdr h1{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.hdr p{font-size:13.5px;color:#cbd5e1;max-width:780px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpi .k{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+.kpi .v{font-size:24px;font-weight:800;margin-top:4px;color:var(--ink)}
+.kpi .d{font-size:12px;color:var(--teal);font-weight:600;margin-top:2px}
+.grid{display:grid;grid-template-columns:360px 1fr;gap:18px;align-items:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+.card h2{font-size:16px;font-weight:750;margin-bottom:14px}
+.ctrl{margin-bottom:14px}
+.ctrl-top{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:5px}
+.ctrl-top span:last-child{color:var(--blue);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chart-wrap{height:240px;position:relative}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);background:var(--bg)}
+.tag{font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px;display:inline-block}
+.t-ok{background:#ecfdf5;color:#047857}
+.t-warn{background:#fffbeb;color:#b45309}
+.t-bad{background:#fef2f2;color:#b91c1c}
+.note{font-size:12px;color:var(--soft);background:#f1f5f9;padding:12px 14px;border-radius:10px;margin-top:10px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.charts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <a href="hire.html">&larr; Back to Mohammed Abdul Haseeb Executive Hub</a>
+    <a href="https://wa.me/966566004657" target="_blank">Book 15-Min Riyadh Walkthrough (+966 56 600 4657) &rarr;</a>
+  </div>
+
+  <div class="hdr">
+    <div class="eyebrow">Interactive Decision Engine · Built by Mohammed Abdul Haseeb (Ex-Co-Founder &amp; COO, Servii Automotives + LG-Shaker BA Leader)</div>
+    <h1>KSA Automotive Category, Accessories &amp; Dealer Intelligence Simulator</h1>
+    <p>Stress-test how daily competitor pricing, lost-quote recovery, WhatsApp AI lead routing, cash vs. credit margin control, and accessory stock weeks-of-cover compound into annual EBITDA across a KSA automotive dealer or marketplace network.</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="k">Projected Annual GMV / Rev</div><div class="v" id="kRev">SAR 48.6M</div><div class="d" id="kLift">+SAR 9.4M unlocked</div></div>
+    <div class="kpi"><div class="k">Net Margin (Post Credit Cost)</div><div class="v" id="kMargin">18.4%</div><div class="d" id="kEbitda">SAR 8.9M Gross Profit</div></div>
+    <div class="kpi"><div class="k">Recovered Lost-Quote Rev</div><div class="v" id="kRec">SAR 4.8M</div><div class="d">From automated SLA &amp; WA follow-up</div></div>
+    <div class="kpi"><div class="k">Slow-Moving Stock Freed</div><div class="v" id="kStock">SAR 3.1M</div><div class="d" id="kWoc">Target 6.0 Weeks of Cover</div></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Commercial Levers (Live Sliders)</h2>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Active Monthly Vehicle Orders / Quotes</span><span id="vOrders">2,500</span></div>
+        <input type="range" id="sOrders" min="500" max="10000" step="250" value="2500">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Avg Order Value (Service + Parts + Acc, SAR)</span><span id="vAov">SAR 1,400</span></div>
+        <input type="range" id="sAov" min="400" max="4500" step="100" value="1400">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Lost-Quote / Unanswered Lead Recovery (%)</span><span id="vLead">15%</span></div>
+        <input type="range" id="sLead" min="5" max="35" step="1" value="15">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Accessory / Enhancement Attach Lift (%)</span><span id="vAttach">12%</span></div>
+        <input type="range" id="sAttach" min="2" max="30" step="1" value="12">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Credit Sales Mix (% of Revenue)</span><span id="vCred">40%</span></div>
+        <input type="range" id="sCred" min="10" max="80" step="5" value="40">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Current Inventory Weeks of Cover (WOC)</span><span id="vWoc">11.0 wks</span></div>
+        <input type="range" id="sWoc" min="4" max="20" step="0.5" value="11">
+      </div>
+      <div class="note">
+        <strong>Operator Benchmark:</strong> Modeled directly on real execution across <strong>Servii Automotives</strong> (4 categories: car wash, maintenance/RSA, detailing/accessories, 15,000-vehicle marketplace; WhatsApp AI cut lead loss 20%) and <strong>LG-Shaker Group</strong> (SAR 1.2B PSI, WOC, competitor pricing &amp; promo ROI).
+      </div>
+    </div>
+
+    <div>
+      <div class="charts">
+        <div class="card">
+          <h2>Revenue Waterfall (SAR Millions)</h2>
+          <div class="chart-wrap"><canvas id="barChart"></canvas></div>
+        </div>
+        <div class="card">
+          <h2>Category Margin Contribution</h2>
+          <div class="chart-wrap"><canvas id="donutChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>KSA Dealer &amp; Category SLA Exception Radar (Sample Governance View)</h2>
+        <table>
+          <thead>
+            <tr><th>Region / Channel</th><th>Quote SLA (&lt;2h)</th><th>Accessory Attach</th><th>WOC (Stock)</th><th>Status &amp; Auto-Action</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Riyadh Central Dealers</strong></td><td>91%</td><td>28%</td><td>5.8 wks</td><td><span class="tag t-ok">Healthy · Scale Bundles</span></td></tr>
+            <tr><td><strong>Jeddah Western Network</strong></td><td>76%</td><td>19%</td><td>9.4 wks</td><td><span class="tag t-warn">Watch · Slow-SKU Promo</span></td></tr>
+            <tr><td><strong>Dammam / Khobar Fleet</strong></td><td>64%</td><td>14%</td><td>12.2 wks</td><td><span class="tag t-bad">Leakage · WA Lead Bot + Rebalance</span></td></tr>
+            <tr><td><strong>Direct Online / Marketplace</strong></td><td>94%</td><td>34%</td><td>4.9 wks</td><td><span class="tag t-ok">Top Margin · Push Cash Tier</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let barChart, donutChart;
+function update(){
+  const orders = +document.getElementById('sOrders').value;
+  const aov = +document.getElementById('sAov').value;
+  const lead = +document.getElementById('sLead').value;
+  const attach = +document.getElementById('sAttach').value;
+  const cred = +document.getElementById('sCred').value;
+  const woc = +document.getElementById('sWoc').value;
+
+  document.getElementById('vOrders').textContent = orders.toLocaleString();
+  document.getElementById('vAov').textContent = `SAR ${aov.toLocaleString()}`;
+  document.getElementById('vLead').textContent = `${lead}%`;
+  document.getElementById('vAttach').textContent = `${attach}%`;
+  document.getElementById('vCred').textContent = `${cred}%`;
+  document.getElementById('vWoc').textContent = `${woc.toFixed(1)} wks`;
+
+  const baseM = (orders * aov * 12) / 1e6;
+  const recM = baseM * (lead / 100);
+  const attM = baseM * (attach / 100) * 0.45;
+  const totM = baseM + recM + attM;
+  const netMarginPct = Math.max(8, 22.0 - (cred * 0.085));
+  const gpM = totM * (netMarginPct / 100);
+  const weeklyCogs = (totM * (1 - netMarginPct / 100)) / 52;
+  const stockFreed = Math.max(0, (woc - 6.0) * weeklyCogs);
+
+  document.getElementById('kRev').textContent = `SAR ${totM.toFixed(1)}M`;
+  document.getElementById('kLift').textContent = `+SAR ${(recM + attM).toFixed(1)}M unlocked`;
+  document.getElementById('kMargin').textContent = `${netMarginPct.toFixed(1)}%`;
+  document.getElementById('kEbitda').textContent = `SAR ${gpM.toFixed(1)}M Gross Profit`;
+  document.getElementById('kRec').textContent = `SAR ${recM.toFixed(1)}M`;
+  document.getElementById('kStock').textContent = `SAR ${stockFreed.toFixed(1)}M`;
+
+  const barData = [baseM.toFixed(1), recM.toFixed(1), attM.toFixed(1), totM.toFixed(1)];
+  const catData = [(gpM*0.38).toFixed(1), (gpM*0.29).toFixed(1), (gpM*0.21).toFixed(1), (gpM*0.12).toFixed(1)];
+
+  if (!barChart) {
+    barChart = new Chart(document.getElementById('barChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Base Rev', 'Lead Recovery', 'Attach Lift', 'Total Rev'],
+        datasets: [{ data: barData, backgroundColor: ['#64748b','#1d4ed8','#0f766e','#0f172a'], borderRadius: 6 }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+    });
+    donutChart = new Chart(document.getElementById('donutChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Maintenance & Parts', 'Accessories & PPF', 'Marketplace Take-Rate', 'Fleet / AMC'],
+        datasets: [{ data: catData, backgroundColor: ['#1d4ed8','#0f766e','#d97706','#6366f1'] }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } } }
+    });
+  } else {
+    barChart.data.datasets[0].data = barData;
+    barChart.update();
+    donutChart.data.datasets[0].data = catData;
+    donutChart.update();
+  }
+}
+['sOrders','sAov','sLead','sAttach','sCred','sWoc'].forEach(id => document.getElementById(id).addEventListener('input', update));
+update();
+</script>
+</body>
+</html>
