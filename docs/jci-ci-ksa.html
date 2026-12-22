@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KSA HVAC Quality &amp; Continuous Improvement (CI) Command Center | Mohammed Abdul Haseeb</title>
+<script src="vendor/chart.umd.min.js"></script>
+<style>
+:root{
+  --ink:#0f172a; --soft:#475569; --line:#e2e8f0; --paper:#ffffff; --bg:#f8fafc;
+  --blue:#00539b; --teal:#0d9488; --emerald:#047857; --amber:#b45309; --red:#b91c1c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:1140px;margin:0 auto;padding:28px 20px 64px}
+.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.nav a{text-decoration:none;font-size:13px;font-weight:600;color:var(--blue)}
+.hdr{background:linear-gradient(135deg,#003366,#00539b,#0d9488);color:#fff;border-radius:16px;padding:26px 28px;margin-bottom:20px}
+.hdr .eyebrow{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#99f6e4;margin-bottom:6px}
+.hdr h1{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.hdr p{font-size:13.5px;color:#e0f2fe;max-width:860px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpi .k{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+.kpi .v{font-size:24px;font-weight:800;margin-top:4px;color:var(--ink)}
+.kpi .d{font-size:12px;color:var(--teal);font-weight:600;margin-top:2px}
+.grid{display:grid;grid-template-columns:360px 1fr;gap:18px;align-items:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+.card h2{font-size:16px;font-weight:750;margin-bottom:14px;color:var(--ink)}
+.ctrl{margin-bottom:14px}
+.ctrl-top{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:5px}
+.ctrl-top span:last-child{color:var(--blue);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chart-wrap{height:240px;position:relative}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);background:var(--bg)}
+.tag{font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px;display:inline-block}
+.t-ok{background:#ecfdf5;color:#047857}
+.t-warn{background:#fffbeb;color:#b45309}
+.t-bad{background:#fef2f2;color:#b91c1c}
+.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px}
+.step .t{font-size:11px;font-weight:800;text-transform:uppercase;color:var(--blue);letter-spacing:.05em}
+.step h3{font-size:14px;font-weight:750;margin:4px 0 6px}
+.step p{font-size:12px;color:var(--soft)}
+.note{font-size:12px;color:var(--soft);background:#f1f5f9;padding:12px 14px;border-radius:10px;margin-top:10px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.charts,.roadmap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <a href="hire.html">&larr; Back to Mohammed Abdul Haseeb Executive Hub</a>
+    <a href="https://wa.me/966566004657" target="_blank">Direct Riyadh Contact (+966 56 600 4657) &rarr;</a>
+  </div>
+
+  <div class="hdr">
+    <div class="eyebrow">Illustrative KSA HVAC Benchmark Prototype · Prepared by Mohammed Abdul Haseeb (Lean Six Sigma Green Belt · ISO 9001:2015 Lead Auditor · PMP)</div>
+    <h1>KSA HVAC Quality, Process Governance &amp; Continuous Improvement (CI) Command Center</h1>
+    <p>Interactive DMAIC &amp; ISO 9001:2015 diagnostic modeling how tightening commercial-to-operations handoffs, eliminating ERP/reporting variance, accelerating submittal &amp; quotation cycle times, and cutting site commissioning rework directly recovers Cost of Poor Quality (COPQ) across KSA HVAC operations.</p>
+    <div class="badges">
+      <span class="badge">Lean Six Sigma Green Belt</span>
+      <span class="badge">ISO 9001:2015 Lead Auditor</span>
+      <span class="badge">PMP Certified</span>
+      <span class="badge">SAP Fiori + Python + Power BI Automation</span>
+      <span class="badge">SAR 8.5M Proven Variance Recovery</span>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="k">Annual COPQ Recovered</div><div class="v" id="kCopq">SAR 14.4M</div><div class="d" id="kCopqPct">1.8% of division revenue</div></div>
+    <div class="kpi"><div class="k">Reporting &amp; ERP Variance Fix</div><div class="v" id="kVar">SAR 7.2M</div><div class="d">Automated SAP-to-BI reconciliation</div></div>
+    <div class="kpi"><div class="k">Cycle-Time Reduction</div><div class="v" id="kCycle">-34%</div><div class="d">Quote-to-submittal &amp; handoff SLA</div></div>
+    <div class="kpi"><div class="k">First-Time-Right (FTR) Rate</div><div class="v" id="kFtr">96.2%</div><div class="d">ISO 9001 audit-ready governance</div></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>DMAIC &amp; Quality Governance Levers</h2>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Annual HVAC Division Volume (SAR M)</span><span id="vRev">SAR 800M</span></div>
+        <input type="range" id="sRev" min="200" max="2500" step="50" value="800">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Baseline Cost of Poor Quality / Leakage (%)</span><span id="vBase">4.0%</span></div>
+        <input type="range" id="sBase" min="1.5" max="8.0" step="0.25" value="4.0">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>DMAIC Defect &amp; Variance Reduction (%)</span><span id="vRed">45%</span></div>
+        <input type="range" id="sRed" min="15" max="70" step="5" value="45">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Monthly Manual Audit / Rework Hours Saved</span><span id="vHrs">420 hrs/mo</span></div>
+        <input type="range" id="sHrs" min="100" max="1200" step="20" value="420">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>On-Time Submittal &amp; Delivery Target (%)</span><span id="vSla">95%</span></div>
+        <input type="range" id="sSla" min="80" max="99" step="1" value="95">
+      </div>
+      <div class="note">
+        <strong>Verified Riyadh Execution Proof:</strong> Identified and resolved a ~14% (<strong>SAR 8.5M</strong>) commercial reporting and data variance across a SAR 1.2B KSA HVAC &amp; appliance division by replacing fragmented spreadsheets with governed SAP-to-Power BI audit checks and automated executive KPI reviews 3x/week across 7 teams.
+      </div>
+    </div>
+
+    <div>
+      <div class="charts">
+        <div class="card">
+          <h2>COPQ &amp; Margin Recovery Waterfall (SAR M)</h2>
+          <div class="chart-wrap"><canvas id="wfChart"></canvas></div>
+        </div>
+        <div class="card">
+          <h2>HVAC Process Leakage Pareto Breakdown</h2>
+          <div class="chart-wrap"><canvas id="parChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>End-to-End HVAC Quality &amp; CI Control Matrix (ISO 9001 + DMAIC)</h2>
+        <table>
+          <thead>
+            <tr><th>Process Gate</th><th>Primary Failure Mode</th><th>Automated Control</th><th>Target KPI</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1. Estimation &amp; Quotation</strong></td><td>Spec mismatch, unpriced accessories, slow turnaround</td><td>Standardized BOQ checklist + aging alerts (&gt;5d)</td><td>&gt;95% Quote Accuracy</td><td><span class="tag t-ok">Control Ready</span></td></tr>
+            <tr><td><strong>2. Order Entry &amp; ERP Sync</strong></td><td>PO-to-ERP SKU drift, duplicate/unbilled scope</td><td>Python + SAP automated daily variance reconciliation</td><td>&lt;0.5% Invoice Variance</td><td><span class="tag t-ok">High ROI Fix</span></td></tr>
+            <tr><td><strong>3. Factory / Supply Handoff</strong></td><td>Lead-time surprises on VRF/Chillers, missing submittals</td><td>Weekly S&amp;OP / WOC bottleneck early-warning view</td><td>+18% On-Time Delivery</td><td><span class="tag t-warn">Priority Q1</span></td></tr>
+            <tr><td><strong>4. Commissioning &amp; Aftermarket</strong></td><td>Repeat site snags, slow warranty root-cause closure</td><td>8D / CAPA Pareto tracker linked to model &amp; contractor</td><td>-30% Repeat Callbacks</td><td><span class="tag t-bad">Leakage Zone</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>30-60-90 Day Group Quality &amp; Continuous Improvement Execution Blueprint</h2>
+    <div class="roadmap">
+      <div class="step">
+        <div class="t">Days 1 to 30 · Define &amp; Measure</div>
+        <h3>Baseline COPQ &amp; ISO 9001 Audit Map</h3>
+        <p>Map top 5 commercial-to-operations bottlenecks (quotation rework, ERP variance, delivery SLA misses, warranty claims) into a single trusted baseline dashboard with zero manual spreadsheet stitching.</p>
+      </div>
+      <div class="step">
+        <div class="t">Days 31 to 60 · Analyze &amp; Improve</div>
+        <h3>Launch 2 High-ROI DMAIC Sprints</h3>
+        <p>Deploy automated Python/SQL exception rules and weekly cross-functional CAPA reviews across Sales, Supply Chain, and Service to eliminate top Pareto root causes.</p>
+      </div>
+      <div class="step">
+        <div class="t">Days 61 to 90 · Control &amp; Scale</div>
+        <h3>Institutionalize Real-Time CI Governance</h3>
+        <p>Lock in automated Power BI executive control charts, standardized SOPs for ISO 9001 surveillance audits, and measurable SAR cost-avoidance tracking reviewed monthly by leadership.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let wfChart, parChart;
+function update(){
+  const rev = +document.getElementById('sRev').value;
+  const basePct = +document.getElementById('sBase').value;
+  const redPct = +document.getElementById('sRed').value;
+  const hrs = +document.getElementById('sHrs').value;
+  const sla = +document.getElementById('sSla').value;
+
+  document.getElementById('vRev').textContent = `SAR ${rev.toLocaleString()}M`;
+  document.getElementById('vBase').textContent = `${basePct.toFixed(2)}%`;
+  document.getElementById('vRed').textContent = `${redPct}%`;
+  document.getElementById('vHrs').textContent = `${hrs} hrs/mo`;
+  document.getElementById('vSla').textContent = `${sla}%`;
+
+  const totalLeak = rev * (basePct / 100);
+  const recovered = totalLeak * (redPct / 100);
+  const erpFix = recovered * 0.42;
+  const quoteFix = recovered * 0.31;
+  const serviceFix = recovered * 0.27;
+  const cycleCut = Math.min(55, Math.round(14 + (redPct * 0.35) + (hrs / 80)));
+  const ftr = Math.min(99.4, (87.5 + (redPct * 0.16) + ((sla - 80) * 0.12))).toFixed(1);
+
+  document.getElementById('kCopq').textContent = `SAR ${recovered.toFixed(1)}M`;
+  document.getElementById('kCopqPct').textContent = `${((recovered/rev)*100).toFixed(2)}% of division revenue`;
+  document.getElementById('kVar').textContent = `SAR ${erpFix.toFixed(1)}M`;
+  document.getElementById('kCycle').textContent = `-${cycleCut}%`;
+  document.getElementById('kFtr').textContent = `${ftr}%`;
+
+  const wfData = [+totalLeak.toFixed(1), +erpFix.toFixed(1), +quoteFix.toFixed(1), +serviceFix.toFixed(1), +(totalLeak - recovered).toFixed(1)];
+  const parData = [38, 27, 19, 16];
+
+  if (!wfChart) {
+    wfChart = new Chart(document.getElementById('wfChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Baseline COPQ', 'ERP/BI Fix', 'Quote/SLA Fix', 'Service/CAPA', 'Residual COPQ'],
+        datasets: [{ data: wfData, backgroundColor: ['#94a3b8','#00539b','#0d9488','#047857','#334155'], borderRadius: 6 }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+    });
+    parChart = new Chart(document.getElementById('parChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['ERP & Billing Variance (38%)', 'Quote & Submittal Rework (27%)', 'Delivery / S&OP Slippage (19%)', 'Site Snags & Warranty (16%)'],
+        datasets: [{ data: parData, backgroundColor: ['#00539b','#0d9488','#d97706','#b91c1c'] }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } } }
+    });
+  } else {
+    wfChart.data.datasets[0].data = wfData;
+    wfChart.update();
+  }
+}
+['sRev','sBase','sRed','sHrs','sSla'].forEach(id => document.getElementById(id).addEventListener('input', update));
+update();
+</script>
+</body>
+</html>

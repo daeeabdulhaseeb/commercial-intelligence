@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KSA Enterprise Strategy, Performance &amp; KPI Governance Console | Mohammed Abdul Haseeb</title>
+<script src="vendor/chart.umd.min.js"></script>
+<style>
+:root{
+  --ink:#0f172a; --soft:#475569; --line:#e2e8f0; --paper:#ffffff; --bg:#f8fafc;
+  --purple:#4f008c; --coral:#ff375e; --emerald:#047857; --amber:#b45309; --red:#b91c1c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 64px}
+.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.nav a{text-decoration:none;font-size:13px;font-weight:600;color:var(--purple)}
+.hdr{background:linear-gradient(135deg,#2e0052,#4f008c,#7c3aed);color:#fff;border-radius:16px;padding:26px 28px;margin-bottom:20px}
+.hdr .eyebrow{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#fda4af;margin-bottom:6px}
+.hdr h1{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.hdr p{font-size:13.5px;color:#ede9fe;max-width:840px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpi .k{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+.kpi .v{font-size:24px;font-weight:800;margin-top:4px;color:var(--ink)}
+.kpi .d{font-size:12px;color:var(--purple);font-weight:600;margin-top:2px}
+.grid{display:grid;grid-template-columns:360px 1fr;gap:18px;align-items:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+.card h2{font-size:16px;font-weight:750;margin-bottom:14px}
+.ctrl{margin-bottom:14px}
+.ctrl-top{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:5px}
+.ctrl-top span:last-child{color:var(--purple);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--purple)}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chart-wrap{height:240px;position:relative}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);background:var(--bg)}
+.tag{font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px;display:inline-block}
+.t-ok{background:#ecfdf5;color:#047857}
+.t-warn{background:#fffbeb;color:#b45309}
+.t-bad{background:#fef2f2;color:#b91c1c}
+.note{font-size:12px;color:var(--soft);background:#f1f5f9;padding:12px 14px;border-radius:10px;margin-top:10px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.charts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <a href="hire.html">&larr; Back to Mohammed Abdul Haseeb Executive Hub</a>
+    <a href="https://wa.me/966566004657" target="_blank">Book 15-Min Riyadh Coffee Chat (+966 56 600 4657) &rarr;</a>
+  </div>
+
+  <div class="hdr">
+    <div class="eyebrow">Illustrative KSA Strategy &amp; Performance Governance Console · Built by Mohammed Abdul Haseeb (Strategy, Executive BI &amp; PMP)</div>
+    <h1>KSA Enterprise Strategy Realization, Portfolio KPI &amp; Performance Console</h1>
+    <p>Model how tightening strategic initiative execution velocity, eliminating cross-BU KPI reporting lag, and reallocating capital from underperforming programs compounds EBITDA and strategic value realization across Saudi enterprise &amp; digital infrastructure portfolios.</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="k">Realized Portfolio Value</div><div class="v" id="kVal">SAR 292M</div><div class="d" id="kLift">+SAR 72M above baseline</div></div>
+    <div class="kpi"><div class="k">KPI Leakage Recovered</div><div class="v" id="kLeak">SAR 32.0M</div><div class="d">Early-warning variance flags</div></div>
+    <div class="kpi"><div class="k">Initiative On-Track Rate</div><div class="v" id="kTrack">86%</div><div class="d">Weekly executive RAG cadence</div></div>
+    <div class="kpi"><div class="k">Board Pack Cycle Time</div><div class="v" id="kPack">-75%</div><div class="d">Automated SQL + Power BI packs</div></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Strategy &amp; Performance Levers</h2>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Annual Strategic Portfolio Target (SAR M)</span><span id="vPort">SAR 400M</span></div>
+        <input type="range" id="sPort" min="100" max="1500" step="50" value="400">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Baseline Initiative Realization Rate (%)</span><span id="vBase">55%</span></div>
+        <input type="range" id="sBase" min="35" max="80" step="5" value="55">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Realization Lift via Weekly Governance (+%)</span><span id="vLift">+18%</span></div>
+        <input type="range" id="sLift" min="5" max="30" step="2" value="18">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Capital Reallocated from Stalled Projects (%)</span><span id="vCap">12%</span></div>
+        <input type="range" id="sCap" min="4" max="25" step="1" value="12">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Active Cross-BU Strategic Initiatives</span><span id="vInit">24 programs</span></div>
+        <input type="range" id="sInit" min="8" max="60" step="2" value="24">
+      </div>
+      <div class="note">
+        <strong>Real Riyadh Executive Governance Proof:</strong> Run 3x/week EVP performance reviews across 7 Saudi business teams overseeing a <strong>SAR 1.2B division (+20% YoY)</strong>, automating SAP-to-Power BI board visibility and eliminating ~14% (SAR 8.5M) reporting drift.
+      </div>
+    </div>
+
+    <div>
+      <div class="charts">
+        <div class="card">
+          <h2>Strategic Value Realization Bridge (SAR M)</h2>
+          <div class="chart-wrap"><canvas id="wfChart"></canvas></div>
+        </div>
+        <div class="card">
+          <h2>Portfolio Value Mix by Pillar</h2>
+          <div class="chart-wrap"><canvas id="pilChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Quarterly Executive Portfolio &amp; OKR Governance Matrix</h2>
+        <table>
+          <thead>
+            <tr><th>Strategic Pillar</th><th>Target (SAR M)</th><th>Realization</th><th>Reporting Lag</th><th>Executive Decision</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Enterprise B2B &amp; Cloud Growth</strong></td><td>150M</td><td>88%</td><td>Real-Time</td><td><span class="tag t-ok">Scale · Double Down</span></td></tr>
+            <tr><td><strong>Digital &amp; Fintech Adjacent Bets</strong></td><td>110M</td><td>74%</td><td>Weekly</td><td><span class="tag t-ok">On Track · Monitor CAC</span></td></tr>
+            <tr><td><strong>Core Commercial Pricing &amp; CVM</strong></td><td>85M</td><td>61%</td><td>Bi-Weekly</td><td><span class="tag t-warn">Tighten Churn Controls</span></td></tr>
+            <tr><td><strong>Legacy Cost &amp; CapEx Optimization</strong></td><td>55M</td><td>42%</td><td>Monthly</td><td><span class="tag t-bad">Reallocate Stalled Spend</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let wfChart, pilChart;
+function update(){
+  const port = +document.getElementById('sPort').value;
+  const base = +document.getElementById('sBase').value;
+  const lift = +document.getElementById('sLift').value;
+  const cap = +document.getElementById('sCap').value;
+  const init = +document.getElementById('sInit').value;
+
+  document.getElementById('vPort').textContent = `SAR ${port.toLocaleString()}M`;
+  document.getElementById('vBase').textContent = `${base}%`;
+  document.getElementById('vLift').textContent = `+${lift}%`;
+  document.getElementById('vCap').textContent = `${cap}%`;
+  document.getElementById('vInit').textContent = `${init} programs`;
+
+  const baseVal = port * (base / 100);
+  const govLift = port * (lift / 100);
+  const capLift = port * (cap / 100) * 0.45;
+  const total = Math.min(port * 1.1, baseVal + govLift + capLift);
+  const track = Math.min(96, Math.round(base + lift * 1.4));
+
+  document.getElementById('kVal').textContent = `SAR ${total.toFixed(1)}M`;
+  document.getElementById('kLift').textContent = `+SAR ${(govLift + capLift).toFixed(1)}M above baseline`;
+  document.getElementById('kLeak').textContent = `SAR ${capLift.toFixed(1)}M`;
+  document.getElementById('kTrack').textContent = `${track}%`;
+
+  const wfData = [+baseVal.toFixed(1), +govLift.toFixed(1), +capLift.toFixed(1), +total.toFixed(1)];
+  const pData = [+(total*0.38).toFixed(1), +(total*0.27).toFixed(1), +(total*0.21).toFixed(1), +(total*0.14).toFixed(1)];
+
+  if (!wfChart) {
+    wfChart = new Chart(document.getElementById('wfChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Baseline Value', 'Governance Lift', 'CapEx Realloc', 'Total Realized'],
+        datasets: [{ data: wfData, backgroundColor: ['#64748b','#4f008c','#ff375e','#0f172a'], borderRadius: 6 }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+    });
+    pilChart = new Chart(document.getElementById('pilChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['B2B & Cloud', 'Digital & Fintech', 'Pricing & CVM', 'CapEx Efficiency'],
+        datasets: [{ data: pData, backgroundColor: ['#4f008c','#ff375e','#047857','#d97706'] }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } } }
+    });
+  } else {
+    wfChart.data.datasets[0].data = wfData;
+    wfChart.update();
+    pilChart.data.datasets[0].data = pData;
+    pilChart.update();
+  }
+}
+['sPort','sBase','sLift','sCap','sInit'].forEach(id => document.getElementById(id).addEventListener('input', update));
+update();
+</script>
+</body>
+</html>
